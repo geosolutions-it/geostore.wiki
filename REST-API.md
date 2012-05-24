@@ -48,7 +48,7 @@ These calls simplify some client side operations, avoiding the use of XML filter
    Get the _list of resources_ belonging to the Category with name `cname`.
    
    Results:
-   * `200 OK`: one resource found
+   * `200 OK`: one or more resources
    * `404 NOT FOUND`: no matching resource found
    * `500`: other errors
 
