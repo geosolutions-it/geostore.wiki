@@ -1,0 +1,2 @@
+.. image:: http://demo.geo-solutions.it/share/github/geostore/doc/GeoStore-maven-arch.png
+  :target: http://demo.geo-solutions.it/share/github/geostore/doc/GeoStore-maven-arch.svg
