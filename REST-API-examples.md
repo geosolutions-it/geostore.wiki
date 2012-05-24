@@ -1,0 +1,54 @@
+USER ADD
+--------------------
+```
+curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<User><name>topo</name><newPassword>riccardo</newPassword><role>USER</role></User>' 'http://localhost:9191/geostore/rest/users'
+```
+
+USER MOD
+--------------------
+```
+curl -u geosolutions:geosolutions -XPUT -H 'Content-type: text/xml' -d '<User><name>topo</name><newPassword>riccardo</newPassword><role>USER</role></User>' 'http://192.168.1.130:9191/geostore/rest/users/usr/{ID}'
+```
+USER ADD (ATTRIBUTES)
+--------------------
+```
+curl -u tobia:tobia -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>topo</name><newPassword>topo</newPassword><role>USER</role></User>' http://192.168.1.130:9191/geostore/rest/users/user/155
+```
+
+USER DEL
+--------------------
+To delete the user ‘pinco’ (where id == 65).
+```
+curl -u admin:admin -XDELETE 'http://localhost:8383/geostore/rest/users/user/65'
+```
+
+RESOURCES ADD
+--------------------
+```
+curl -XPOST -H 'Content-type: text/xml' -d '<Resource><description></description><metadata></metadata><name>pippo</name><category><name>MAP</name></category><store><data><![CDATA[ {BLOB} ]]></data></store></Resource>' http://192.168.1.130:9191/geostore/rest/resources
+```
+
+RESOURCES ADD (ATTRIBUTES)
+--------------------
+```
+curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<Resource><attribute><name>attr1</name><type>DATE</type><value>2011-09-19 16:28:27.551</value></attribute><attribute><name>attr2</name><type>NUMBER</type><value>231424.0</value></attribute><attribute><name>attr3</name><type>STRING</type><value>text</value></attribute><description>description</description><metadata>variuos metadata</metadata><name>resource</name><category><name>SLD</name></category><store><data>kiji</data></store></Resource>' http://192.168.1.130:9191/geostore/rest/resources     
+```
+
+CATEGORY DEL
+--------------------
+```
+curl -u admin:admin -XDELETE http://192.168.1.130:9191/geostore/rest/categories/category/{id}
+```
+
+CATEGORY ADD
+--------------------
+```
+curl -u tobia:tobia -XPOST -H 'Content-type: text/xml' -d '<Category><name>SLD</name></Category>' http://192.168.1.130:9191/geostore/rest/categories
+```
+
+see:
+
+* src: src/server/modules/rest/impl/src/main/resources
+* src: master@src/server/modules/rest/impl/src/main/resources
+* src: src/server/modules/rest/api/src/main/java/it/geosolutions/geostore/services/rest
+
