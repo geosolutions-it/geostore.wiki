@@ -1,0 +1,2 @@
+.. image:: http://demo.geo-solutions.it/share/github/geostore/doc/GeoStore-model.png
+  :target: http://demo.geo-solutions.it/share/github/geostore/doc/GeoStore-model.svg
