@@ -46,6 +46,10 @@ These calls simplify some client side operations, avoiding the use of XML filter
 
 * `/misc/category/name/{cname}/resource/` GET  
    Get the _list of resources_ belonging to the Category with name `cname`.
+   Results:
+   * `200 OK`: one resource found
+   * `404 NOT FOUND`: no matching resource found
+   * `500`: other errors
 
 * `/misc/getdata?categoryname={cname}&resourcename={rname}`
 
