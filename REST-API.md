@@ -26,8 +26,10 @@
 
 ## /misc
 
+These calls simplify some client side operations, avoiding the use of XML filters to be POSTed and receiving all the needed params in the URL path.
+
 * `/misc/category/name/{cname}/resource/{rname}`        GET  
-   Get the full resource, completed with its data. May be computational and network heavy.  
+   Get the _full resource_, completed with its data. May be computational and network heavy.  
    Results:
    * `200 OK`: one resource found
    * `404 NOT FOUND`: no matching resource found
@@ -35,12 +37,15 @@
    * `500`: other errors
 
 * `/misc/category/name/{cname}/resource/{rname}/data`    GET  
-   Get the resource data. May be computational and network heavy.  
+   Get the resource _data_. May be computational and network heavy.  
    Results:
    * `200 OK`: one resource found
    * `404 NOT FOUND`: no matching resource found
    * `409 CONFLICT`: too many matching resources found
    * `500`: other errors
+
+* `/misc/category/name/{cname}/resource/` GET  
+   Get the _list of resources_ belonging to the Category with name `cname`.
 
 * `/misc/getdata?categoryname={cname}&resourcename={rname}`
 
