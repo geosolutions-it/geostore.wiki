@@ -1,4 +1,4 @@
-
+* `Building instructions <Building-instructions>`_
 * `Class diagram <Class-diagram>`_
 * `Maven modules <Maven-modules>`_
 * `REST API <REST-API>`_
