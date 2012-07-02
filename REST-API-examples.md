@@ -1,3 +1,5 @@
+In this section you find some examples about the use of REST APIs. **To run the follow commands you need [cURL](http://curl.haxx.se/download.html).**
+
 USER ADD
 --------------------
 ```
@@ -51,4 +53,3 @@ see:
 * src: src/server/modules/rest/impl/src/main/resources
 * src: master@src/server/modules/rest/impl/src/main/resources
 * src: src/server/modules/rest/api/src/main/java/it/geosolutions/geostore/services/rest
-
