@@ -6,6 +6,16 @@ The `git` command line should be something like
 git clone git@github.com:geosolutions-it/geostore.git geostore
 ```
 # Building GeoStore #
+### Create the GeoStore DB in Windows ###
+**The follow commands are referred to the Postgres use.**
+   1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
+      You may need to run these commands in the windows Console.
+```
+createdb -U postgres store
+```
+   2. 
+
+
 ### Create the GeoStore DB ###
 **The follow commands are referred to the Postgres use.**
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
