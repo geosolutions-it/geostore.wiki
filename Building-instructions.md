@@ -7,6 +7,7 @@ git clone git@github.com:geosolutions-it/geostore.git geostore
 ```
 # Building GeoStore #
 ### Create the GeoStore DB in Windows ###
+In order to be able to run the psql and createdb commands, you must first set in the "PATH" environment variable the path to the /bin folder of the geostore project.
 **The follow commands are referred to the Postgres use.**
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
       You may need to run these commands as user `postgres` in the windows Console.
