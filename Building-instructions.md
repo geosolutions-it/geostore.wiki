@@ -11,9 +11,20 @@ git clone git@github.com:geosolutions-it/geostore.git geostore
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
       You may need to run these commands in the windows Console.
 ```
-createdb -U postgres store
+createdb -U postgres geostore
 ```
-   2. 
+   2. Run the sql script `doc/sql/001_setup_db.sql` on geostore db; it will create the users:
+* `geostore` with pw `geostore` 
+* `geostore_test` with pw `geostore_test`
+   
+      and schemas `geostore` and `geostore_test`.
+      You may need to run these commands as user `postgres`.
+```
+psql -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setup_db.sql
+```
+
+
+
 
 
 ### Create the GeoStore DB ###
@@ -21,16 +32,16 @@ createdb -U postgres store
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
       You may need to run these commands as user `postgres`.
 ```
-createdb store
+createdb geostore
 ```
-   2. Run the sql script `doc/setup/sql/001_setup_db.sql` on geostore db; it will create the users:
+   2. Run the sql script `doc/sql/001_setup_db.sql` on geostore db; it will create the users:
 * `geostore` with pw `geostore` 
 * `geostore_test` with pw `geostore_test`
 
       and schemas `geostore` and `geostore_test`. 
       You may need to run these commands as user `postgres`.
 ```
-psql -d geostore -f YOUR_GEOSTORE_DIR/doc/setup/sql/001_setup_db.sql
+psql -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setup_db.sql
 ```
    3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore schema; it will create the base tables, indices, etc. The `geostore_test` schema will be automatically recreated during tests.
 ```
