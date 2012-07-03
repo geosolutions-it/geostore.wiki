@@ -14,12 +14,12 @@ curl -u geosolutions:geosolutions -XPUT -H 'Content-type: text/xml' -d '<User><n
 USER ADD (ATTRIBUTES)
 --------------------
 ```
-curl -u tobia:tobia -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>topo</name><newPassword>topo</newPassword><role>USER</role></User>' http://192.168.1.130:9191/geostore/rest/users/user/155
+curl -u geostore:geostore -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>topo</name><newPassword>topo</newPassword><role>USER</role></User>' http://192.168.1.130:9191/geostore/rest/users/user/155
 ```
 
 USER DEL
 --------------------
-To delete the user ‘pinco’ (where id == 65).
+To delete the user ‘name_of_user’ (where id == 65).
 ```
 curl -u admin:admin -XDELETE 'http://localhost:8383/geostore/rest/users/user/65'
 ```
@@ -45,7 +45,7 @@ curl -u admin:admin -XDELETE http://192.168.1.130:9191/geostore/rest/categories/
 CATEGORY ADD
 --------------------
 ```
-curl -u tobia:tobia -XPOST -H 'Content-type: text/xml' -d '<Category><name>SLD</name></Category>' http://192.168.1.130:9191/geostore/rest/categories
+curl -u geostore:geostore -XPOST -H 'Content-type: text/xml' -d '<Category><name>SLD</name></Category>' http://192.168.1.130:9191/geostore/rest/categories
 ```
 
 see:
