@@ -72,7 +72,7 @@ mvn clean install -Pextjs
 ```
 
 The maven install command will create a .war file: 
-   * `src/core/web/app/target/geostore.war` : the geostore service
+   * `src/server/web/app/target/geostore.war` : the geostore service
 
 It will also make available the GeoStore client jar as maven artifact
 ```
@@ -88,7 +88,7 @@ It will also make available the GeoStore client jar as maven artifact
 
 You can run the webapp using the embedded Jetty http server.
 
-In order to run GeoStore, enter into the directory `src/core/web/app` and run the command
+In order to run GeoStore, enter into the directory `src/server/web/app` and run the command
 ```
 mvn jetty:run
 ```
