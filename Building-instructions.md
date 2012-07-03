@@ -24,7 +24,7 @@ C:\currentDir>psql -U postgres -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setu
 ```
    3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore schema; it will create the base tables, indices, etc. The `geostore_test` schema will be automatically recreated during tests.
 ```
-C:\currentDir>psql -U postgres -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
+C:\currentDir>psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
 ```
 Note that you are logging in postgres as user`geostore`, so you will be asked for user password, that's set as `geostore` as stated above.
 
