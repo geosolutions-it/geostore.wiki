@@ -9,7 +9,7 @@ git clone git@github.com:geosolutions-it/geostore.git geostore
 ### Create the GeoStore DB in Windows ###
 **The follow commands are referred to the Postgres use.**
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
-      You may need to run these commands in the windows Console.
+      You may need to run these commands as user `postgres` in the windows Console.
 ```
 createdb -U postgres geostore
 ```
