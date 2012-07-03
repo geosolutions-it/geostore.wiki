@@ -35,7 +35,7 @@ Note that you are logging in postgres as user`geostore`, so you will be asked fo
 
 
 
-### Create the GeoStore DB ###
+### Create the GeoStore DB in Linux###
 **The follow commands are referred to the Postgres use.**
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
       You may need to run these commands as user `postgres`.
