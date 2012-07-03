@@ -88,7 +88,7 @@ It will also make available the GeoStore client jar as maven artifact
 
 You can run the webapp using the embedded Jetty http server.
 
-In order to run GeoStore, enter into the directory `src/server/core/web/app` and run the command
+In order to run GeoStore, enter into the directory `src/core/web/app` and run the command
 ```
 mvn jetty:run
 ```
