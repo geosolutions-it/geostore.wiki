@@ -11,7 +11,7 @@ git clone git@github.com:geosolutions-it/geostore.git geostore
    1. Create a PostgreSQL DB called "geostore" (PostGis support is not required).  
       You may need to run these commands as user `postgres` in the windows Console.
 ```
-createdb -U postgres geostore
+C:\currentDir>createdb -U postgres geostore
 ```
    2. Run the sql script `doc/sql/001_setup_db.sql` on geostore db; it will create the users:
 * `geostore` with pw `geostore` 
