@@ -10,7 +10,7 @@ Every user can perform specific actions according to the own level of authorizat
 
 * **admin:** is the administrator of the system. This user can perform any kind of action on every stored resource.
 * **user:** this user can perform any kind of action on its own resource, but not in other user's resources.
-* **guest (not logged):** this user can only see all resources in the system, but not delete or modify them.
+* **guest (not authenticated):** this user can only see all resources in the system, but not delete or modify them.
 
 ### About users creation ###
 About the creation of new user, see the [REST API section](https://github.com/geosolutions-it/geostore/wiki/REST-API-examples)
