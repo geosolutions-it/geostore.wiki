@@ -4,7 +4,7 @@ GeoStore provide two default users:
 * `admin` with pw `admin` 
 * `user` with pw `user`
 
-Authorization, at the moment, in GeoStore is only at resource level. It means that there is a "security" entity that provide the authorization mechanism according to a resource.
+Authorization, at the moment, in GeoStore is only at resource level. It means that there is a **Security** entity that provide the authorization mechanism according to a resource.
 
 Every user can perform specific actions according to the own level of authorization:
 
