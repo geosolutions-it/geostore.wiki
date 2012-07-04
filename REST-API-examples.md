@@ -3,18 +3,18 @@ In this section you find some examples about the use of REST APIs. **To run the 
 USER ADD
 --------------------
 ```
-curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<User><name>topo</name><newPassword>riccardo</newPassword><role>USER</role></User>' 'http://localhost:9191/geostore/rest/users'
+curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<User><name>username</name><newPassword>password</newPassword><role>USER</role></User>' 'http://localhost:9191/geostore/rest/users'
 ```
 
 USER MOD
 --------------------
 ```
-curl -u geosolutions:geosolutions -XPUT -H 'Content-type: text/xml' -d '<User><name>topo</name><newPassword>riccardo</newPassword><role>USER</role></User>' 'http://192.168.1.130:9191/geostore/rest/users/usr/{ID}'
+curl -u geosolutions:geosolutions -XPUT -H 'Content-type: text/xml' -d '<User><name>username</name><newPassword>password</newPassword><role>USER</role></User>' 'http://192.168.1.130:9191/geostore/rest/users/usr/{ID}'
 ```
 USER ADD (ATTRIBUTES)
 --------------------
 ```
-curl -u geostore:geostore -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>topo</name><newPassword>topo</newPassword><role>USER</role></User>' http://192.168.1.130:9191/geostore/rest/users/user/155
+curl -u geostore:geostore -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>username</name><newPassword>password</newPassword><role>USER</role></User>' http://192.168.1.130:9191/geostore/rest/users/user/155
 ```
 
 USER DEL
@@ -27,7 +27,7 @@ curl -u admin:admin -XDELETE 'http://localhost:8383/geostore/rest/users/user/65'
 RESOURCES ADD
 --------------------
 ```
-curl -XPOST -H 'Content-type: text/xml' -d '<Resource><description></description><metadata></metadata><name>pippo</name><category><name>MAP</name></category><store><data><![CDATA[ {BLOB} ]]></data></store></Resource>' http://192.168.1.130:9191/geostore/rest/resources
+curl -XPOST -H 'Content-type: text/xml' -d '<Resource><description></description><metadata></metadata><name>name</name><category><name>MAP</name></category><store><data><![CDATA[ {BLOB} ]]></data></store></Resource>' http://192.168.1.130:9191/geostore/rest/resources
 ```
 
 RESOURCES ADD (ATTRIBUTES)
