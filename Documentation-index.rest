@@ -4,3 +4,4 @@
 * `Maven modules <Maven-modules>`_
 * `REST API <REST-API>`_
 * `REST API examples <REST-API-examples>`_
+* `How to Externalize database configuration`_
