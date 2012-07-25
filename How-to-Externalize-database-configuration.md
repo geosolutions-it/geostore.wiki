@@ -2,7 +2,7 @@ In order to maximizing configurations flexibility, it could be possible to exter
 
 When launching the application server where geostore is deployed you have only to set the system variable geostore-ovr to your custom path.
 
-For example using tomcat in a multiple istance installation (see RUNNING.txt inside tomcat distribution for more info) you can edit your setenv.sh (or setenv.bat) script that set these variable:
+For example using tomcat in a multiple istance installation (see RUNNING.txt inside tomcat distribution for more info) you can edit your setenv.sh (or setenv.bat) script that set this variable:
 
       CATALINA_BASE=/var/tomcat/$INSTANCE_NAME
       GEOSTORE_OVR_FILE=file:$CATALINA_BASE/conf/geostore-ovr.properties
