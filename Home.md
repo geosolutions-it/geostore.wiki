@@ -4,7 +4,7 @@ GeoStore performs authentication internally (auth framework shall be pluggable),
 
 A comprehensive [REST API](wiki/REST-API) allows an easy handling of internal resources, so that client side applications can easily query the store, while remote server side application can integrate with GeoStore using the GeoStoreClient, an utility java class that hides the REST communications complexities.
 
-You can [download](http://demo.geo-solutions.it/share/github/geostore/downloads/geostore.war) (GeoStore v.1.0) latest geostore release and quick deploy it in your servlet container.
+You can [download](http://demo.geo-solutions.it/share/github/geostore/downloads/geostore.war) latest geostore release (GeoStore v.1.0) and quick deploy it in your servlet container.
 
 Documentation 
 -------------
