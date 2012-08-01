@@ -14,7 +14,7 @@ Then you can easy declare and init the client :
         client.setUsername("yourUsername");
         client.setPassword("yourPassword");
 
-And, for example use the client for search a resource by a filter:
+And, for example, use the client for search a resource by a filter:
 
         SearchFilter filter = new AndFilter(
                 new FieldFilter(BaseField.NAME, "yourResourceName", SearchOperator.LIKE),
