@@ -1,4 +1,4 @@
-Geostore provide a client module in order to facilitate the interaction with a remote Geostore installation from another application.
+Geostore provide a client module called **geostore-rest-client** in order to facilitate the interaction with a remote Geostore installation from a client application.
 
 If your project's dependencies are handled through Maven you can import all the necessary adding to your pom.xml file this dependency:
 
