@@ -5,3 +5,4 @@
 * `How to Externalize database configuration <How-to-Externalize-database-configuration>`_
 * `REST API <REST-API>`_
 * `REST API examples <REST-API-examples>`_
+* `Geostore Rest Client usage <Geostore-Rest-Client-usage>`_
