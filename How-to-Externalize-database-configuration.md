@@ -10,6 +10,7 @@ For example using tomcat in a multiple istance installation (see RUNNING.txt ins
       JAVA_OPTS="-Dgeostore-ovr=$GEOSTORE_OVR_FILE [other opts]"
 
 In this manner you can specify the configuration file path relative to your own CATALINA_BASE.
+
 NB: If you want to use a file outside the classpath you have to prepend to file path the suffix _file://_
 
 ## How Geostore load the file?
