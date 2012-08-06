@@ -1,0 +1,11 @@
+Geostore use an H2 in-memory DB as default DBMS for persist the data. This configuration is usefull for develop, test and evaluate the project but is obviously NOT RECOMMENDED for production usage.
+
+For other DBMS usage you have to compile the project with specified profile for the specified DBMS you want to use, then the needed dependencies and a configuration file for the connection are loaded.
+
+In webapp module under src/main/resources/db-conf there are the configuration files for all DBMS supported.
+You can edit the file you want and, at compilation time, that file will copied in src/main/resources and will be used for the configuration.
+
+Actually the only other DBMS supported is Postgres and you can compile with its support launching this Maven command:
+
+    mvn clean install -Ppostgres
+
