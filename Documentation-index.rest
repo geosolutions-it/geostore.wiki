@@ -1,4 +1,3 @@
-
 There are 3 section:
 
 How to?
@@ -9,6 +8,7 @@ How to?
 * `Configure the DBMS <Configure-the-DBMS>`_
 * `Externalize database configuration <How-to-Externalize-database-configuration>`_
 * `Interact with Geostore from client Application <Interact-with-Geostore-from-client-Application>`_
+* `Inizialize User and Categories <Inizialize-User-and-Categories>`
 
 Services API
 ------------
