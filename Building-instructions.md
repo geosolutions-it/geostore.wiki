@@ -5,7 +5,25 @@ The `git` command line should be something like
 ```
 git clone git@github.com:geosolutions-it/geostore.git geostore
 ```
-# Building GeoStore #
+# Building GeoStore in 1 minute with H2 in-memory DB and run in Jetty#
+Geostore is released with a default configuration that use an in-memory DB for quick running, usefull for evaluation and tests.
+If your working directory is called _geostore_, enter in the sub directory _src_ and type the command:
+
+    #geostore/src$ mvn clean install
+
+for build geostore with the default profile wich provide support only for H2 DBMS configured to run in-memory.
+
+Once you have finished the build, go into geostore\src\server\web\app and type the command
+
+    #geostore\src\server\web\app$ mvn jetty:run
+
+this command launch geostore in jetty container, you can see the exposed service at URL :
+
+    http://localhost:8181/geostore/rest/categories
+
+Obviously you can also take the created war archive in your local .m2 repository and deploy it on other servlet containers.
+
+# Building GeoStore with postgres support and run in Tomcat#
 ### Create the GeoStore DB in Windows ###
 In order to be able to run the psql and createdb commands, you must first set in the "PATH" environment variable the path to the /bin folder of Postgres.
 **The follow commands are referred to the Postgres use.**
@@ -28,8 +46,6 @@ C:\currentDir>psql -U postgres -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setu
 C:\currentDir>psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
 ```
 Note that you are logging in postgres as user`geostore`, so you will be asked for user password, that's set as `geostore` as stated above.
-
-**TODO**: *add instructions about how to use the HSQLDB instead of pg*
 
 
 
@@ -64,11 +80,11 @@ Note that you are logging in postgres as user`geostore`, so you will be asked fo
 
 Enter the `src/` directory and launch 
 ```
-mvn clean install 
+mvn clean install -Ppostgres
 ```
 You may want to use the profile `extjs` in order to have services offering output in EXT json format.
 ```
-mvn clean install -Pextjs
+mvn clean install -Pextjs,postgres
 ```
 
 The maven install command will create a .war file: 
