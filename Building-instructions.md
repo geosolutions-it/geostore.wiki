@@ -7,7 +7,7 @@ git clone git@github.com:geosolutions-it/geostore.git geostore
 ```
 # Quick GeoStore build and run with H2 in-memory DB#
 Geostore is released with a default configuration that use an in-memory DB for quick running, usefull for evaluation and tests.
-If your working directory is called _geostore_, enter in the sub directory _src_ and type the command:
+If your git working directory is called _geostore_, enter in the sub directory _src_ and type the command:
 
     #geostore/src$ mvn clean install
 
