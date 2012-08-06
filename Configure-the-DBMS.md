@@ -9,3 +9,4 @@ Actually the only other DBMS supported is Postgres and you can compile with its 
 
     mvn clean install -Ppostgres
 
+Under the path _geostore/src/server/web/app/src/main/resources/db-conf_ you can find the properties file that contains the configuration for the selected db. Be carefull when modify that properties.
