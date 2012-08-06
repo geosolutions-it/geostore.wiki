@@ -12,8 +12,7 @@ If your git working directory is called _geostore_, enter in the sub directory _
     #geostore/src$ mvn clean install
 
 for build geostore with the default profile wich provide support only for H2 DBMS configured to run in-memory.
-
-Once you have finished the build, go into geostore\src\server\web\app and type the command
+Once you have finished the build process, go into geostore\src\server\web\app and type the command
 
     #geostore\src\server\web\app$ mvn jetty:run
 
