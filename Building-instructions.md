@@ -22,7 +22,7 @@ this command launch geostore in jetty Servlet container, you can see the exposed
 
 Obviously you can also take the created war archive in your local .m2 repository and deploy it on other servlet containers.
 
-# Building GeoStore with postgres support and run in Tomcat#
+# Building GeoStore with postgres support#
 ### Create the GeoStore DB in Windows ###
 In order to be able to run the psql and createdb commands, you must first set in the "PATH" environment variable the path to the /bin folder of Postgres.
 **The follow commands are referred to the Postgres use.**
