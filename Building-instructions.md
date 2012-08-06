@@ -73,7 +73,6 @@ psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_post
 ```
 Note that you are logging in postgres as user`geostore`, so you will be asked for user password, that's set as `geostore` as stated above.
 
-**TODO**: *add instructions about how to use the HSQLDB instead of pg*
 
 ### Build the webapp ###
 
