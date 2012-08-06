@@ -12,13 +12,13 @@ If your git working directory is called _geostore_, enter in the sub directory _
     #geostore/src$ mvn clean install
 
 for build geostore with the default profile wich provide support only for H2 DBMS configured to run in-memory.
-Once you have finished the build process, go into geostore\src\server\web\app and type the command
+Once you have finished the build process, go into geostore\src\server\web\app and type the command:
 
     #geostore\src\server\web\app$ mvn jetty:run
 
-this command launch geostore in jetty Servlet container, you can see the exposed service at URL :
+this command launch geostore in jetty Servlet container, you can see the exposed service at URL:
 
-    http://localhost:8181/geostore/rest/categories
+    http://localhost:8181/geostore/rest
 
 Obviously you can also take the created war archive in your local .m2 repository and deploy it on other servlet containers.
 
