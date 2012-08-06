@@ -5,7 +5,7 @@ The `git` command line should be something like
 ```
 git clone git@github.com:geosolutions-it/geostore.git geostore
 ```
-# Building GeoStore in 1 minute with H2 in-memory DB and run in Jetty#
+# Quick GeoStore build and run with H2 in-memory DB#
 Geostore is released with a default configuration that use an in-memory DB for quick running, usefull for evaluation and tests.
 If your working directory is called _geostore_, enter in the sub directory _src_ and type the command:
 
@@ -17,7 +17,7 @@ Once you have finished the build, go into geostore\src\server\web\app and type t
 
     #geostore\src\server\web\app$ mvn jetty:run
 
-this command launch geostore in jetty container, you can see the exposed service at URL :
+this command launch geostore in jetty Servlet container, you can see the exposed service at URL :
 
     http://localhost:8181/geostore/rest/categories
 
