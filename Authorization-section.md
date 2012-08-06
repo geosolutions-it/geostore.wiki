@@ -13,4 +13,4 @@ Every user can perform specific actions according to the own level of authorizat
 * **guest (not authenticated):** this user can only see all resources in the system, but not delete or modify them.
 
 ### About users creation ###
-About the creation of new user, see the [REST API section](https://github.com/geosolutions-it/geostore/wiki/REST-API-examples)
+About the creation of new user, see the [REST API section](https://github.com/geosolutions-it/geostore/wiki/REST-API-examples) and [REST API section](https://github.com/geosolutions-it/geostore/wiki/REST-API-examples)
