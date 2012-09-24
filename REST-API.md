@@ -28,7 +28,7 @@
 
 These calls simplify some client side operations, avoiding the use of XML filters to be POSTed and receiving all the needed params in the URL path.
 
-* `/misc/category/name/{cname}/resource/{rname}`        GET  
+* `/misc/category/name/{cname}/resource/name/{rname}`        GET  
    Get the _full resource_, completed with its data. May be computational and network heavy.  
    Results:
    * `200 OK`: one resource found
@@ -36,7 +36,7 @@ These calls simplify some client side operations, avoiding the use of XML filter
    * `409 CONFLICT`: too many matching resources found
    * `500`: other errors
 
-* `/misc/category/name/{cname}/resource/{rname}/data`    GET  
+* `/misc/category/name/{cname}/resource/name/{rname}/data`    GET  
    Get the resource _data_. May be computational and network heavy.  
    Results:
    * `200 OK`: one resource found
@@ -44,7 +44,7 @@ These calls simplify some client side operations, avoiding the use of XML filter
    * `409 CONFLICT`: too many matching resources found
    * `500`: other errors
 
-* `/misc/category/name/{cname}/resource/` GET  
+* `/misc/category/name/{cname}/resources` GET  
    Get the _list of resources_ belonging to the Category with name `cname`.
    
    Results:
