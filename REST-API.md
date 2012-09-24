@@ -52,7 +52,7 @@ These calls simplify some client side operations, avoiding the use of XML filter
    * `404 NOT FOUND`: no matching resource found
    * `500`: other errors
 
-* `/misc/getdata?categoryname={cname}&resourcename={rname}`
+* ~~`/misc/getdata?categoryname={cname}&resourcename={rname}`~~
 
 ## /backup
 
