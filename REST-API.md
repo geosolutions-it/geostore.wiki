@@ -22,7 +22,14 @@
 
 ## /users
 
-* `/users/user/{id}`
+* `/users/`                  POST
+* `/users/user/{id}`         PUT
+* `/users/user/{id}`         DELETE
+* `/users/user/{id}`         GET
+* `/users/search/{name}`     GET
+* `/users/`                  GET (get all with paging)
+* `/users/count/{nameLike}`  GET
+* `/users/user/details`      GET
 
 ## /misc
 
