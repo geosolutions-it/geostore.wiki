@@ -9,6 +9,7 @@
   (query param `full` in GET method also returns attached storeddata)
 * `/resources/search`             POST GET
 * `/resources/search/{namelike}`     GET
+* `/resources/search/list`             POST GET
 * `/resources/count/{namelike}`        GET
 * `/resources/resource/{id}/attributes`    GET
 * `/resources/resource/{id}/attributes/{name}`        GET
