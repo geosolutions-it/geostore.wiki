@@ -24,6 +24,12 @@ To delete the user ‘name_of_user’ (where id == 65).
 curl -u admin:admin -XDELETE 'http://localhost:8080/geostore/rest/users/user/65'
 ```
 
+RESOURCES GET (With Search Options)
+-----------------------------------
+```
+curl -XPOST -H "Content-type: text/xml" -d "<AND><ATTRIBUTE><name>attr</name><operator>EQUAL_TO</operator><type>STRING</type><value>val</value></ATTRIBUTE><FIELD><field>METADATA</field><operator>LIKE</operator><value>%meta%</value></FIELD></AND>" "http://localhost:8080/geostore/rest/resources/search/list?page=0&entries=10&includeAttributes=true&includeData=true"
+
+```
 RESOURCES ADD
 --------------------
 ```
