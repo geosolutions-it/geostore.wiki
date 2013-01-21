@@ -13,7 +13,7 @@ For instance, when using tomcat in a multiple instance installation (see RUNNING
 
 In this manner you can specify the configuration file path relative to your own CATALINA_BASE.
 
-Make sure your path starts with `file:/` , otherwise the file will be only searched within the classpath. Be careful to NB: If you want to use a file outside the classpath you have to prepend to file path the suffix _file://_
+Make sure your path starts with `file:/` , otherwise the file will be only searched within the classpath. 
 
 ## Making the externalization work in Geostore
 
