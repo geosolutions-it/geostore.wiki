@@ -36,7 +36,7 @@ The above snippet tells Spring to load two files:
 * `classpath*:geostore-datasource-ovr.properties` :   We use this one as an internal customization override file.
 * `${geostore-ovr}`: this file is defined using a token. If the java property with the same name is defined, it will be used (this is the case where an externalization is wanted). Anyway, if no such property is defined, Spring will throw an exception. 
 
-In order to make the above configuration work even if no `geostore-ovr` property is defined externally, we have to define it inside GeoStore.
+In order to make the above configuration work even if no `geostore-ovr` property is defined externally, we have to define a dummy default value for it inside GeoStore.
 
 In the same applicationContext file we're defining the PropertyOverrideConfigurer, we'll also define a PropertyPlaceholderConfigurer:
 
