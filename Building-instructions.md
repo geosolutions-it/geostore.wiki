@@ -89,8 +89,8 @@ below to obtain a simple installation:
 3. Connect to the database using a proper tool like [DbVisualizer](http://www.dbvis.com/)or [Oracle SQL Developer](http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html) 
    using the newly created user with:
 
-   * username: geostore
-   * password: geostore
+        - username: geostore
+        - password: geostore
 
 4. Run the sql script `doc/sql/002_create_schema_oracle.sql` on GEOSTORE schema; It will create the base tables, indices, etc.
 
