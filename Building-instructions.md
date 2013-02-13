@@ -67,20 +67,69 @@ createdb geostore
 ```
 psql -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setup_db.sql
 ```
-   3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore schema; it will create the base tables, indices, etc. The `geostore_test` schema will be automatically recreated during tests.
+   3. Run the sql script `doc/sql/002_create_schema_postgres.sql` on geostore db, geostore schema; it will create the base tables, indices, etc. The `geostore_test` schema will be automatically recreated during tests.
 ```
 psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
 ```
 Note that you are logging in postgres as user`geostore`, so you will be asked for user password, that's set as `geostore` as stated above.
 
+# Building GeoStore with Oracle support#
+After you have installed the Oracle DMBS (10g or 11g) in your system you have to following the steps 
+below to obtain a simple installation:
+
+1. Access to the Oracle Enterprise Manager control page at:
+
+      YOUR_HOST:1158/em
+
+   and go to the 'Administration' section.
+
+2. Create a new User named GEOSTORE with password 'geostore' and sufficient rights 
+   to read and write own schema. For example you can enable CONNECT and DBA rules.
+
+3. Connect to the database using a proper tool like [DbVisualizer](http://www.dbvis.com/)or [Oracle SQL Developer](http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html) 
+   using the newly created user with:
+
+   * username: geostore
+   * password: geostore
+
+4. Run the sql script `doc/sql/002_create_schema_oracle.sql` on GEOSTORE schema; It will create the base tables, indices, etc.
+
 
 ### Build the webapp ###
 
-Enter the `src/` directory and launch 
-```
-mvn clean install -Ppostgres
-```
-You may want to use the profile `extjs` in order to have services offering output in EXT json format.
+Enter the `src/` directory and launch:
+
+1. If you are using PostgreSQL
+
+   ```
+   mvn clean install -Dovrdir=postgres -Ppostgres
+   ```
+
+2. If you are using Oracle
+
+   ```
+   mvn clean install -Dovrdir=oracle -Poracle
+   ```
+
+   Due to Oracle license restriction, there is NO public Maven repository provides Oracle JDBC driver. 
+   To use the Oracle jdbc drive with Maven, you have to install it manually into your Maven local 
+   repository.
+
+   **Without this JDBC driver installed, the previous mvn command will not work !**
+
+   Below the steps to follow to add an Oracle JDBC driver ( _ojdbc6.jar_ ) into your Maven local 
+   repository:
+
+   * Download manually the Oracle JDBC driver from [Oracle web site](http://www.oracle.com/technetwork  /database/features/jdbc/index-091264.html).
+   * Install the Oracle jdbc driver using the command below:
+
+     ```
+     mvn install:install-file -Dfile={YOU_JDBC_DIR/ojdbc6.jar} -DgroupId=com.oracle -DartifactId=ojdbc6    
+     -Dversion=11.2.0 -Dpackaging=jar
+     ```
+
+You may want to use the profile `extjs` in order to have services offering output in EXT json format. For example:
+
 ```
 mvn clean install -Pextjs,postgres
 ```
