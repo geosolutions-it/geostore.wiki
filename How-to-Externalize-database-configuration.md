@@ -27,6 +27,7 @@ Using the PropertyOverrideConfigurer Spring injects the values specified in the 
         <property name="locations">
         <list>
            <value>classpath*:geostore-datasource-ovr.properties</value>
+           <value>classpath*:${ovrdir}/geostore-datasource-ovr.properties</value>
            <value>${geostore-ovr}</value>
         </list>
         </property>
@@ -34,6 +35,7 @@ Using the PropertyOverrideConfigurer Spring injects the values specified in the 
 
 The above snippet tells Spring to load two files:
 * `classpath*:geostore-datasource-ovr.properties` :   We use this one as an internal customization override file.
+* `classpath*:${ovrdir}/geostore-datasource-ovr.properties` :   We use this one as a PostgreSQL or Oracle internal customization override file specifying the _ovrdir_ property during the build phase.
 * `${geostore-ovr}`: this file is defined using a token. If the java property with the same name is defined, it will be used (this is the case where an externalization is wanted). Anyway, if no such property is defined, Spring will throw an exception. 
 
 In order to make the above configuration work even if no `geostore-ovr` property is defined externally, we have to define a dummy default value for it inside GeoStore.
@@ -55,4 +57,4 @@ We'll need to create a file `geostore-datasource.dummy.properties` having these 
 
      # This property file is only needed to init the geostore-ovr prop to a dummy value
      geostore-ovr=dummy-ovr
-
+     ovrdir=dummy_ovrdir
