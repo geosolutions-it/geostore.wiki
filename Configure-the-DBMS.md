@@ -5,8 +5,13 @@ For other DBMS usage you have to compile the project with specified profile for 
 In webapp module under src/main/resources/db-conf there are the configuration files for all DBMS supported.
 You can edit the file you want and, at compilation time, that file will copied in src/main/resources and will be used for the configuration.
 
-Actually the only other DBMS supported is Postgres and you can compile with its support launching this Maven command:
+Actually the only other DBMS supported are PostgreSQL and Oracle and you can compile with these supports launching this Maven command:
 
-    mvn clean install -Ppostgres
+    mvn clean install -Dovrdir=postgres -Ppostgres
+
+or
+
+    mvn clean install -Dovrdir=oracle -Poracle
+
 
 Under the path _geostore/src/server/web/app/src/main/resources/db-conf_ you can find the properties file that contains the configuration for the selected db. Be carefull when modify that properties.
