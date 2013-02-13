@@ -131,7 +131,7 @@ Enter the `src/` directory and launch:
 You may want to use the profile `extjs` in order to have services offering output in EXT json format. For example:
 
 ```
-mvn clean install -Pextjs,postgres
+mvn clean install -Dovrdir=postgres -Pextjs,postgres
 ```
 
 The maven install command will create a .war file: 
