@@ -92,7 +92,7 @@ below to obtain a simple installation:
         - username: geostore
         - password: geostore
 
-4. Run the sql script `doc/sql/002_create_schema_oracle.sql` on GEOSTORE schema; It will create the base tables, indices, etc.
+4. Run the sql script `doc/sql/002_create_schema_oracle.sql` on GEOSTORE schema using the DB tool previously installed; It will create the base tables, indices, etc.
 
 
 ### Build the webapp ###
@@ -111,8 +111,8 @@ Enter the `src/` directory and launch:
    mvn clean install -Dovrdir=oracle -Poracle
    ```
 
-   Due to Oracle license restriction, there is NO public Maven repository provides Oracle JDBC driver. 
-   To use the Oracle jdbc drive with Maven, you have to install it manually into your Maven local 
+   Due to Oracle license restriction, there is no public Maven repository provides Oracle JDBC driver. 
+   To use the Oracle JDBC driver with Maven, you have to install it manually into your Maven local 
    repository.
 
    **Without this JDBC driver installed, the previous mvn command will not work !**
