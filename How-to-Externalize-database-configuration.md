@@ -7,7 +7,7 @@ An *override file* is a property file where you can override the properties of t
 For instance, when using tomcat in a multiple instance installation (see RUNNING.txt inside tomcat distribution for more info), you can set the `geostore-ovr` variable in your `setenv.sh` (or `setenv.bat`):
 
       CATALINA_BASE=/var/tomcat/$INSTANCE_NAME
-      GEOSTORE_OVR_FILE=file:$CATALINA_BASE/conf/geostore-ovr.properties
+      GEOSTORE_OVR_FILE=file:/$CATALINA_BASE/conf/geostore-ovr.properties
       [other variables]
       JAVA_OPTS="-Dgeostore-ovr=$GEOSTORE_OVR_FILE [other opts]"
 
