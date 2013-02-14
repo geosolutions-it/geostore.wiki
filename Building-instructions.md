@@ -86,7 +86,7 @@ below to obtain a simple installation:
 2. Create a new User named GEOSTORE with password 'geostore' and sufficient rights 
    to read and write own schema. For example you can enable CONNECT and DBA rules.
 
-3. Connect to the database using a proper tool like [DbVisualizer](http://www.dbvis.com/)or [Oracle SQL Developer](http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html) 
+3. Connect to the database using a proper tool like [DbVisualizer](http://www.dbvis.com/) or [Oracle SQL Developer](http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html) 
    using the newly created user with:
 
         - username: geostore
