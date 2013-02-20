@@ -128,7 +128,7 @@ Enter the `src/` directory and launch:
      -Dversion=11.2.0 -Dpackaging=jar
      ```
 
-You may want to use the profile `extjs` in order to have services offering output in EXT json format. For example:
+You may want to use the profile `extjs` in order to have services offering output in EXT json format ( **this is necessary mainly when you use MapStore** ). For example:
 
 ```
 mvn clean install -Dovrdir=postgres -Pextjs,postgres
