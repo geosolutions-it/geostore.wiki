@@ -6,7 +6,7 @@ A comprehensive [REST API](wiki/REST-API) allows an easy handling of internal re
 
 You can [download](http://maven.geo-solutions.it/it/geosolutions/geostore/geostore-webapp/1.1.0/geostore-webapp-1.1.0.war) latest geostore release (GeoStore 1.1.0) and quick deploy it in your servlet container.
 
-## Continuous Integration and Nightly Builds
+### Continuous Integration and Nightly Builds
 
 Continuous Integration via Jenkins is runnig for the Master branch (1.2.x) [here](http://geoserver.geo-solutions.it/jenkins/view/GeoStore/). Nightly Builds for the same branch can be downloaded [here](http://geoserver.geo-solutions.it/geostore/).
 
