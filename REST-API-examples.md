@@ -16,7 +16,12 @@ USER ADD (ATTRIBUTES)
 ```
 curl -u geostore:geostore -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>username</name><newPassword>password</newPassword><role>USER</role></User>' http://localhost:8080/geostore/rest/users/user/155
 ```
+USER GET (ATTRIBUTES)
+--------------------
+```
+curl -u admin:admin -XGET http://localhost:8080/geostore/rest/users/user/155?includeattributes=true
 
+```
 USER DEL
 --------------------
 To delete the user ‘name_of_user’ (where id == 65).
