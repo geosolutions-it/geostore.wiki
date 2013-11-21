@@ -13,3 +13,9 @@ Continuous Integration via Jenkins is runnig for the Master branch (1.2.x) [here
 Documentation 
 -------------
 * [Documentation page](wiki/Documentation-index)
+
+Proposing new features or extensive enhancements
+================================================
+It is important that extensive enhancements or new features go through a proposal process before pushing them to the repository. In [this page](https://github.com/geosolutions-it/geostore/wiki/Change-Proposal-Process) we have formalized this process.
+
+* [go to Proposal page](https://github.com/geosolutions-it/geostore/wiki/Proposals)
