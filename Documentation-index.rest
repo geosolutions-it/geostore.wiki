@@ -9,6 +9,7 @@ How to?
 * `Externalize database configuration <How-to-Externalize-database-configuration>`_
 * `Interact with Geostore from client Application <Interact-with-Geostore-from-client-Application>`_
 * `Inizialize User and Categories <Inizialize-User-and-Categories>`_
+* `GeoStore Database Migration <GeoStore-Database-Migration>`_
 
 Services API
 ------------
