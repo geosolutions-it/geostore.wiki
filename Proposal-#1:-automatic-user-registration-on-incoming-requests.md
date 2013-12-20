@@ -14,4 +14,4 @@ Both features have been implemented in a [specific branch](https://github.com/mb
 If there is interest in the proposal we can generalize it a bit and merge it on the master branch.
 
 ## Related Issues
-_Created from [issue #43](https://github.com/geosolutions-it/geostore/issues/43) and [issue #44](https://github.com/geosolutions-it/geofence/issues/44)_
+_Created from [issue #43](https://github.com/geosolutions-it/geostore/issues/43) and [issue #44](https://github.com/geosolutions-it/geostore/issues/44)_
