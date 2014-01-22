@@ -41,14 +41,19 @@ C:\currentDir>createdb -U postgres geostore
       and schemas `geostore` and `geostore_test`.
       You may need to run these commands as user `postgres`.
 ```
-C:\currentDir>psql -U postgres -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setup_db.sql
+C:\currentDir>psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setup_db.sql
 ```
-   3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore schema; it will create the base tables, indices, etc. The `geostore_test` schema will be automatically recreated during tests.
+   3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore schema; it will create the base tables, indices, etc. 
 ```
 C:\currentDir>psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
 ```
 Note that you are logging in postgres as user`geostore`, so you will be asked for user password, that's set as `geostore` as stated above.
 
+   4. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore_test schema; it will create the base tables, indices, etc. 
+```
+C:\currentDir>psql -U geostore_test -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
+```
+Note that you are logging in postgres as user`geostore_test`, so you will be asked for user password, that's set as `geostore_test` as stated above.
 
 
 
@@ -75,6 +80,12 @@ psql -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/001_setup_db.sql
 psql -U geostore -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
 ```
 Note that you are logging in postgres as user`geostore`, so you will be asked for user password, that's set as `geostore` as stated above.
+
+   4. Run the sql script `doc/sql/002_create_schema_postgres.sql` on geostore db, geostore_test schema; it will create the base tables, indices, etc. 
+```
+psql -U geostore_test -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
+```
+Note that you are logging in postgres as user`geostore_test`, so you will be asked for user password, that's set as `geostore_test` as stated above.
 
 # Building GeoStore with Oracle support#
 After you have installed the Oracle DMBS (10g or 11g) in your system you have to following the steps 
