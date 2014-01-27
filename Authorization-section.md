@@ -16,3 +16,49 @@ You can authenticate for a service prepending the string ?user=<username>&psw=<p
 
 ### About users creation ###
 About the creation of new user, see the [REST API section](https://github.com/geosolutions-it/geostore/wiki/REST-API-examples) and [Inizialize User and Categories](https://github.com/geosolutions-it/geostore/wiki/Inizialize-User-and-Categories)
+
+### Auto create users ###
+This option is disabled by default. 
+
+You can activate the auto create user interceptor in the [configuration file](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L133):
+
+```        <jaxrs:inInterceptors>
+            <!-- Auto create users interceptor (uncomment to allow users autocreation for /users requests)  -->
+            <ref bean="autoCreateUsersInterceptor"/>
+            <ref bean="geostoreAuthInterceptor"/>
+            <bean class="org.apache.cxf.interceptor.security.SecureAnnotationsInterceptor">
+               <property name="securedObject" ref="restUserService"/>
+            </bean>
+        </jaxrs:inInterceptors> 
+```
+
+When you uncomment the `autoCreateUsersInterceptor`, the first interceptor for the JAX requests is the **AutoUserCreateGeostoreAuthenticationInterceptor** and you can change the properties in the property overrider with:
+
+```
+autoCreateUsersInterceptor.autoCreateUsers=true
+autoCreateUsersInterceptor.newUsersRole.role=USER
+autoCreateUsersInterceptor.newUsersPassword=NONE|USERNAME|FROMHEADER
+autoCreateUsersInterceptor.newUsersPasswordHeader=newUserPassword
+```
+
+Some documentation for this options:
+
+* **autoCreateUsers**: Flag to indicate if an user that not exists could be created when it's used
+* **newUsersRole**: New role for the user (default it's USER)
+* **newUsersPassword**: New password strategy. Can be: NONE --> empty password, USERNAME --> password = username, FROMHEADER --> see newUsersPasswordHeader
+* **newUsersPasswordHeader**: Header key for the new password if the selected strategy is FROMHEADER
+
+Then, you can create a new user with a get user details call:
+
+* If **newUsersPassword==USERNAME**
+ 
+ Request : `$ curl -u newUser:newUser -XGET http://localhost:9191/geostore/rest/users/user/details`
+ 
+ Response: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><User><id>3</id><name>newUser</name><role>USER</role></User>`
+* If **newUsersPassword==NONE**
+ 
+ Request : `$ curl -u newUser: -XGET http://localhost:9191/geostore/rest/users/user/details`
+ 
+ Response: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><User><id>3</id><name>newUser</name><role>USER</role></User>`
+
+If you want to active it on another request, you must add the interceptor for the rest path. For example, if you want to allow the user auto creation on the `/data` path, you must add the interceptor on the [JAX interceptors configuration](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L65)
