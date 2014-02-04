@@ -13,3 +13,5 @@ The basic AA shipped with the default GeoStore implementation must be revised a 
 ## Related Issues
 _Created from [issue #49](https://github.com/geosolutions-it/geostore/issues/49) and [issue #50](https://github.com/geosolutions-it/geostore/issues/50)_
 
+## Releated Pull Requests
+_Implementation proposal available on [pull request #51](https://github.com/geosolutions-it/geostore/pull/51)_
