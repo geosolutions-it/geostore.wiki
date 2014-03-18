@@ -1,10 +1,31 @@
-### About authorizations ###
+## Authorization Methods ##
+
+In the current version, you can use different methods:
+
+* [Spring Security](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#Spring-security) (Auth provider based on DB) by default
+* [Spring Security](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#Spring-security) (Auth provider based on LDAP)
+* [Old methods](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#Old-methods)
+
+### Spring security ###
+
+This option is activated by default. You can change the configuration on [geostore-spring-security.xml](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/geostore-spring-security.xml)
+
+### Old methods ###
+
+To use the old methods, you need to comment all Spring Security configurations. It means that you need to [comment the Spring Security filter](https://github.com/geosolutions-it/geostore/blob/master/src/server/web/app/src/main/webapp/WEB-INF/web.xml#L37) and the [spring security import](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L37).
+
+Then, you need to add the interceptors that you want to use.
+
+#### Default interceptor ####
+
+To use this interceptor, you must uncomment it on [application context](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L138) for each URL you want to secure.
+
 GeoStore provide two default users:
 
 * `admin` with pw `admin` 
 * `user` with pw `user`
 
-Authorization, at the moment, in GeoStore is only at resource level. It means that there is a **Security** entity that provide the authorization mechanism according to a resource.
+With this option, the authorization in GeoStore is only at resource level. It means that there is a **Security** entity that provide the authorization mechanism according to a resource.
 
 Every user can perform specific actions according to the own level of authorization:
 
@@ -20,7 +41,7 @@ About the creation of new user, see the [REST API section](https://github.com/ge
 ### Auto create users ###
 This option is disabled by default. 
 
-You can activate the auto create user interceptor in the [configuration file](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L133):
+You can activate the auto create user interceptor in the [configuration file](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L140):
 
 ```        <jaxrs:inInterceptors>
             <!-- Auto create users interceptor (uncomment to allow users autocreation for /users requests)  -->
@@ -61,4 +82,4 @@ Then, you can create a new user with a get user details call:
  
  Response: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><User><id>3</id><name>newUser</name><role>USER</role></User>`
 
-If you want to active it on another request, you must add the interceptor for the rest path. For example, if you want to allow the user auto creation on the `/data` path, you must add the interceptor on the [JAX interceptors configuration](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L65)
+If you want to active it on another request, you must add the interceptor for the rest path. For example, if you want to allow the user auto creation on the `/data` path, you must add the interceptor on the [JAX interceptors configuration](https://github.com/geosolutions-it/geostore/blob/master/src/server/modules/rest/impl/src/main/resources/applicationContext.xml#L87)
