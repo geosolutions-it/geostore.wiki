@@ -2,9 +2,9 @@
 
 In the current version, you can use different methods:
 
-* [Spring Security](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#Spring-security) (Auth provider based on DB) by default
-* [Spring Security](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#Spring-security) (Auth provider based on LDAP)
-* [Old methods](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#Old-methods)
+* [Spring Security](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#spring-security) (Auth provider based on DB) by default
+* [Spring Security](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#spring-security) (Auth provider based on LDAP)
+* [Old methods](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#old-methods)
 
 ### Spring security ###
 
