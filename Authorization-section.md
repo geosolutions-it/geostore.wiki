@@ -11,7 +11,7 @@ By default all non-owner users (except the admin) won't be able to access, both 
 
 Let's going to see some examples: We have 4 geostore users the **admin**, the **userOwner** and other 2 users **user1** and **user2**.
 
-#Example1#
+###Example1###
 
 **userOwner** creates *resource1*
 **userOwner** has W/R grants on *resource1*, **user1** has no grants on *resource1*, **user2** has no grants on *resource1*, *Admin* has W/R grants on *resource1*,
