@@ -34,6 +34,16 @@ To delete the user ‘name_of_user’ (where id == 65).
 curl -u admin:admin -XDELETE 'http://localhost:8080/geostore/rest/users/user/65'
 ```
 
+GROUPS LIST
+--------------------
+```
+curl -u admin:admin -XGET 'http://localhost:8080/geostore/rest/usersgroup'
+```
+GROUP ADD
+--------------------
+```
+curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<UserGroup><groupName>groupname</groupName></UserGroup>' 'http://localhost:8080/geostore/rest/usersgroup'
+```
 RESOURCES GET (With Search Options)
 -----------------------------------
 ```
