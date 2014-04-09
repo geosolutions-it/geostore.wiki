@@ -38,7 +38,7 @@
 * `/usersgroup/`                    POST
 * `/usersgroup/group/{id}`          DELETE
 * `/usersgroup/group/{userid}/{groupid}` POST
-* `/usersgroup/` GET
+* `/usersgroup/` GET (get all with paging)
 * `/usersgroup/update_security_rules/{groupId}/{canRead}/{canWrite}`  PUT
 
 ## /misc
