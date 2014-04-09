@@ -17,8 +17,8 @@ Services API
 Authentication & Authorization
 ------------------------------
 
-* `GeoStore Authentication system <Authorization-section>`_
-* `GeoStore resource-based Authorization system <oooo>`_
+* `GeoStore Authentication system <Authentication-section>`_
+* `GeoStore resource-based Authorization system <Authorization section>`_
 
 Diagrams 
 --------
