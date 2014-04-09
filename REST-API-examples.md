@@ -16,7 +16,7 @@ USER MOD
 ```
 curl -u geosolutions:geosolutions -XPUT -H 'Content-type: text/xml' -d '<User><name>username</name><newPassword>password</newPassword><role>USER</role></User>' 'http://localhost:8080/geostore/rest/users/user/{ID}'
 ```
-USER ADD (ATTRIBUTES)
+USER MOD (ATTRIBUTES)
 --------------------
 ```
 curl -u geostore:geostore -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>username</name><newPassword>password</newPassword><role>USER</role></User>' http://localhost:8080/geostore/rest/users/user/155
