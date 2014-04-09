@@ -9,6 +9,8 @@ All the authenticated users are able to create new resources. The Resource creat
 
 By default all non-owner users (except the admin) won't be able to access, both in read and write mode, to a new resource. To allow it the admin, or the owner when creating the resource, must assign a security rule that sets grants for a **Usersgroup**. Of course the non-owner user should belong to that Usergroup in order to access to that resource.
 
+Since all users can be members of many groups, and different groups can have different grants on a single resource, how is determined if a resource can be accessed by an user? It's simple: if the non-owner user belong to at least to one group that has read grants on a resource the user will be granted to readt the resource. Same rule will be applyed to determine write grants.
+
 Let's going to see some examples: We have 4 geostore users the **admin**, the **userOwner** and other 2 users **user1** and **user2**.
 
 ###Example1###
