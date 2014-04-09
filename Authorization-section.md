@@ -1,4 +1,4 @@
-#Resource-based authorization overview#
+##Resource-based authorization overview##
 The GeoStore Authorization system is focused on the grants that an user has on every single resource.
 This means that if an user has write and read grants on a resource it can read, update and delete every single attribute or the resource's stored data.
 
