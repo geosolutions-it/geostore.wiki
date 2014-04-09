@@ -33,6 +33,14 @@
 * `/users/user/details`            GET
 * `/users/serach/list/{nameLike}`  GET
 
+## /usersgroup
+
+* `/usersgroup/`                    POST
+* `/usersgroup/group/{id}`          DELETE
+* `/usersgroup/group/{userid}/{groupid}` POST
+* `/usersgroup/` GET
+* `/usersgroup/update_security_rules/{groupId}/{canRead}/{canWrite}`  PUT
+
 ## /misc
 
 These calls simplify some client side operations, avoiding the use of XML filters to be POSTed and receiving all the needed params in the URL path.
