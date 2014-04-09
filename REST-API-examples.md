@@ -48,6 +48,11 @@ GROUP GET
 ```
 curl -u admin:admin -XGET http://localhost:8080/geostore/rest/usersgroup/group/5
 ```
+GROUP DEL
+--------------------
+```
+curl -u admin:admin -XDELETE http://localhost:8080/geostore/rest/usersgroup/group/5
+```
 RESOURCES GET (With Search Options)
 -----------------------------------
 ```
