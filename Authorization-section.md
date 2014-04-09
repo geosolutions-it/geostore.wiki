@@ -1,8 +1,8 @@
 ##Resource-based authorization overview##
-The GeoStore Authorization system is focused on the grants that an user has on every single resource.
+The GeoStore Authorization system *is focused on the grants that an user has on every single resource*.
 This means that if an user has write and read grants on a resource it can read, update and delete every single attribute or the resource's stored data.
 
-No more fine authorization is possible, in order to allow the user to have a partial access to a resource, nor a less fine authorization, in order to allow the user to have a full access/full deny to all resources that belong to a category.
+**No more fine authorization is allowed**, in order to allow the user to have a partial access to a resource, **nor a less fine authorization**, in order to allow the user to have a full access/full deny to all resources that belong to a category.
 
 ##Resource ownership and Group membership##
 All the authenticated users are able to create new resources. The Resource creator is the **Resource Owner** and it will have read and write grants on that resource. This behavior is static and the resource ownership is not editable.
