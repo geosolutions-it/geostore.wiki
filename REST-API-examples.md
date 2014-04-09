@@ -25,7 +25,6 @@ USER GET (ATTRIBUTES)
 --------------------
 ```
 curl -u admin:admin -XGET http://localhost:8080/geostore/rest/users/user/155?includeattributes=true
-
 ```
 USER DEL
 --------------------
@@ -43,6 +42,11 @@ GROUP ADD
 --------------------
 ```
 curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<UserGroup><groupName>groupname</groupName></UserGroup>' 'http://localhost:8080/geostore/rest/usersgroup'
+```
+GROUP GET
+--------------------
+```
+curl -u admin:admin -XGET http://localhost:8080/geostore/rest/usersgroup/group/5
 ```
 RESOURCES GET (With Search Options)
 -----------------------------------
