@@ -1,5 +1,10 @@
 In this section you find some examples about the use of REST APIs. **To run the follow commands you need [cURL](http://curl.haxx.se/download.html).**
 
+USERS LIST
+--------------------
+```
+curl -u admin:admin -XGET 'http://localhost:8080/geostore/rest/users'
+```
 USER ADD
 --------------------
 ```
