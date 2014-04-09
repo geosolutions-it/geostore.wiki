@@ -46,12 +46,22 @@ curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<UserGroup><groupName
 GROUP GET
 --------------------
 ```
-curl -u admin:admin -XGET http://localhost:8080/geostore/rest/usersgroup/group/5
+curl -u admin:admin -XGET http://localhost:8080/geostore/rest/usersgroup/group/<GROUPID>
 ```
 GROUP DEL
 --------------------
 ```
-curl -u admin:admin -XDELETE http://localhost:8080/geostore/rest/usersgroup/group/5
+curl -u admin:admin -XDELETE http://localhost:8080/geostore/rest/usersgroup/group/<GROUPID>
+```
+ASSIGN GROUP TO USER
+--------------------
+```
+curl -u admin:admin -XPOST http://localhost:8080/geostore/rest/usersgroup/group/<USERID>/<GROUPID>
+```
+USER ADD (WITH GROUPS)
+--------------------
+```
+curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<User><name>username4</name><newPassword>password4</newPassword><role>USER</role><groups><groupName>groupname</groupName></groups></User>' 'http://localhost:8080/geostore/rest/users'
 ```
 RESOURCES GET (With Search Options)
 -----------------------------------
