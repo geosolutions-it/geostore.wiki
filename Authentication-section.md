@@ -1,4 +1,4 @@
-## Authorization Methods ##
+## Authentication Methods ##
 
 In the current version, you can use different methods:
 
