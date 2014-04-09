@@ -15,7 +15,7 @@ Let's going to see some examples: We have 4 geostore users the **admin**, the **
 
 **userOwner** creates *resource1*
 
-**userOwner** W/R *resource1* | **user1** no grants*resource1* | **user2** no grants *resource1* | *Admin* W/R *resource1*
+**userOwner** W/R *resource1* | **user1** no grants*resource1* | **user2** no grants *resource1* | **Admin** W/R *resource1*
 
 
 
