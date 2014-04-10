@@ -63,6 +63,11 @@ USER ADD (WITH GROUPS)
 ```
 curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<User><name>username4</name><newPassword>password4</newPassword><role>USER</role><groups><groupName>groupname</groupName></groups></User>' 'http://localhost:8080/geostore/rest/users'
 ```
+ASSIGN RESOURCE PERMISSIONS TO GROUP
+------------------------------------
+```
+curl -u admin:admin -XPUT -H 'Content-type: text/xml' -d '<ResourceList><Resource><id>3</id></Resource></ResourceList>' http://localhost:8080/geostore/rest/usersgroup/update_security_rules/<GROUPID>/<canRead>/<canWrite>
+```
 RESOURCES GET (With Search Options)
 -----------------------------------
 ```
