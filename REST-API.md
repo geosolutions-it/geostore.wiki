@@ -33,7 +33,7 @@
 * `/users/user/details`            GET
 * `/users/serach/list/{nameLike}`  GET
 
-## /usersgroup
+## /usergroups
 
 * `/usergroups/`                    POST (Insert a UserGroup)
 * `/usergroups/group/{id}`          DELETE (delete an UserGroup)
