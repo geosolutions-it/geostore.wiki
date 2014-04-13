@@ -36,27 +36,27 @@ curl -u admin:admin -XDELETE 'http://localhost:8080/geostore/rest/users/user/65'
 GROUPS LIST
 --------------------
 ```
-curl -u admin:admin -XGET 'http://localhost:8080/geostore/rest/usersgroup'
+curl -u admin:admin -XGET 'http://localhost:8080/geostore/rest/usergroups'
 ```
 GROUP ADD
 --------------------
 ```
-curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<UserGroup><groupName>groupname</groupName></UserGroup>' 'http://localhost:8080/geostore/rest/usersgroup'
+curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<UserGroup><groupName>groupname</groupName></UserGroup>' 'http://localhost:8080/geostore/rest/usergroups'
 ```
 GROUP GET
 --------------------
 ```
-curl -u admin:admin -XGET http://localhost:8080/geostore/rest/usersgroup/group/<GROUPID>
+curl -u admin:admin -XGET http://localhost:8080/geostore/rest/usergroups/group/<GROUPID>
 ```
 GROUP DEL
 --------------------
 ```
-curl -u admin:admin -XDELETE http://localhost:8080/geostore/rest/usersgroup/group/<GROUPID>
+curl -u admin:admin -XDELETE http://localhost:8080/geostore/rest/usergroups/group/<GROUPID>
 ```
 ASSIGN GROUP TO USER
 --------------------
 ```
-curl -u admin:admin -XPOST http://localhost:8080/geostore/rest/usersgroup/group/<USERID>/<GROUPID>
+curl -u admin:admin -XPOST http://localhost:8080/geostore/rest/usergroups/group/<USERID>/<GROUPID>
 ```
 USER ADD (WITH GROUPS)
 --------------------
@@ -66,7 +66,7 @@ curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<User><name>username4
 ASSIGN RESOURCE PERMISSIONS TO GROUP
 ------------------------------------
 ```
-curl -u admin:admin -XPUT -H 'Content-type: text/xml' -d '<ResourceList><Resource><id>3</id></Resource></ResourceList>' http://localhost:8080/geostore/rest/usersgroup/update_security_rules/<GROUPID>/<canRead>/<canWrite>
+curl -u admin:admin -XPUT -H 'Content-type: text/xml' -d '<ResourceList><Resource><id>3</id></Resource></ResourceList>' http://localhost:8080/geostore/rest/usergroups/update_security_rules/<GROUPID>/<canRead>/<canWrite>
 ```
 RESOURCES GET (With Search Options)
 -----------------------------------
