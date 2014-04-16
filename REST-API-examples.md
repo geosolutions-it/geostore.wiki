@@ -90,6 +90,18 @@ RESOURCES ADD (ATTRIBUTES)
 ```
 curl -u admin:admin -XPOST -H 'Content-type: text/xml' -d '<Resource><Attributes><attribute><name>attr1</name><type>DATE</type><value>2011-09-19 16:28:27.551</value></attribute><attribute><name>attr2</name><type>NUMBER</type><value>231424.0</value></attribute><attribute><name>attr3</name><type>STRING</type><value>text</value></attribute></Attributes><description>description</description><metadata>variuos metadata</metadata><name>resource</name><category><name>SLD</name></category><store><data>kiji</data></store></Resource>' http://localhost:8080/geostore/rest/resources     
 ```
+RESOURCE GET PERMISSIONS
+--------------------
+```
+curl -u user:user -XGET  'http://localhost:8080/geostore/rest/resources/resource/<RESOURCE_ID>/permissions'
+```
+
+RESOURCE UPDATE PERMISSIONS
+--------------------
+```
+curl -u user:user -XPOST  -H 'Content-type: text/xml' -d '<SecurityRuleList><SecurityRule><canRead>true</canRead><canWrite>true</canWrite><user><id>3</id><name>user</name></user></SecurityRule><SecurityRule><canRead>true</canRead><canWrite>false</canWrite><group><groupName>groupname</groupName><id>2</id></group></SecurityRule></SecurityRuleList>' 'http://localhost:8080/geostore/rest/resources/resource/<RESOURCE_ID>/permissions'
+```
+
 
 CATEGORY DEL
 --------------------
