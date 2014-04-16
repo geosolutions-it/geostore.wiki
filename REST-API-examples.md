@@ -68,7 +68,12 @@ ASSIGN RESOURCE PERMISSIONS TO GROUP
 ```
 curl -u admin:admin -XPUT -H 'Content-type: text/xml' -d '<ResourceList><Resource><id>3</id></Resource></ResourceList>' http://localhost:8080/geostore/rest/usergroups/update_security_rules/<GROUPID>/<canRead>/<canWrite>
 ```
+RESOURCES GET
+-----------------------------------
+```
+curl -u user:user -XGET  'http://localhost:8080/geostore/rest/resources/resource/1'
 RESOURCES GET (With Search Options)
+```
 -----------------------------------
 ```
 curl -XPOST -H 'Content-type: text/xml' -d '<AND><ATTRIBUTE><name>attr</name><operator>EQUAL_TO</operator><type>STRING</type><value>val</value></ATTRIBUTE><FIELD><field>METADATA</field><operator>LIKE</operator><value>%meta%</value></FIELD></AND>' 'http://localhost:8080/geostore/rest/resources/search/list?page=0&entries=10&includeAttributes=true&includeData=true'
