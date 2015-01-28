@@ -217,3 +217,17 @@ To support Microsoft ActiveDirectory some configuration hints are needed:
     </property>
 </bean>
 ```
+
+ * more than one LDAP base folder (usually at least CN=Builtin, but more can be added) could need to be configured, using the comma delimited list syntax:
+
+```xml
+<bean
+    class="it.geosolutions.geostore.services.rest.security.GeoStoreLdapAuthoritiesPopulator">
+    ...
+    <!-- groupSearchBase -->
+    <constructor-arg value="CN=Builtin,OU=Groups" />
+    <!-- roleSearchBase -->
+    <constructor-arg value="CN=Builtin" />
+    ...
+</bean>
+```
