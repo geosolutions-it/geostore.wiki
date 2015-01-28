@@ -168,6 +168,18 @@ More than one base folder can be specified for groups / roles search. To do that
 </bean>
 ```
 
+## LDAP as the main authenticator with GeoStore db as a fallback
+Spring Security allows more than one Authentication Provider to be configured in sequence, so for example LDAP can be configured together with the GeoStore internal db authentication provider as a fallback.
+
+```xml
+<security:authentication-manager>
+    <security:authentication-provider ref='geostoreLdapProvider' />
+    <security:authentication-provider ref='geoStoreUserServiceAuthenticationProvider' />
+</security:authentication-manager>
+```
+Beware that if a username exists on both database (and it will happen for sure, since LDAP users are automatically synched on the GeoStore database, login is tried both directly on LDAP and on the db).
+
+
 ## ActiveDirectory support
 To support Microsoft ActiveDirectory some configuration hints are needed:
 
