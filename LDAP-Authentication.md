@@ -1,3 +1,6 @@
+# Configuring LDAP Authentication
+
+## General configuration
 Authenticating using an LDAP repository requires:
  * adding a specific authentication-provider in the authentication-manager section of the geostore-spring-security file:
 
@@ -27,3 +30,70 @@ Authenticating using an LDAP repository requires:
     ...
 </bean>
 ```
+UserLdapAuthenticationProvider is an extension of the standard LdapAuthenticationProvider, implementing automatic synch of users on the Geostore internal database.
+
+## Configuring the Authenticator
+The Authenticator is responsible for credentials checking. 
+
+For LDAP the BindAuthenticator is the most common choice and checks credentials doing a bind action on the LDAP repository with the given username and password.
+
+You need to configure a contextSource (LDAP repository connection settings) and a filter for user searching.
+
+The filter needs:
+ * a base folder for searching users (e.g. ou=people)
+ * a filter using the given username ({0}) to match a repository object (e.g. uid={0})
+
+```xml
+<bean id="geostoreLdapProvider"
+    class="it.geosolutions.geostore.services.rest.security.UserLdapAuthenticationProvider">
+    <constructor-arg>
+        <bean
+            class="org.springframework.security.ldap.authentication.BindAuthenticator">
+            <constructor-arg ref="contextSource" />
+            <property name="userSearch">
+                <bean id="userSearch"
+                    class="org.springframework.security.ldap.search.FilterBasedLdapUserSearch">
+                    <constructor-arg index="0" value="ou=people" />
+                    <constructor-arg index="1" value="(uid={0})" />
+                    <constructor-arg index="2" ref="contextSource" />
+                </bean>
+            </property>
+        </bean>
+    </constructor-arg>
+    ...
+</bean>
+```
+
+## Configuring the AuthoritiesPopulator
+The AuthoritiesPopulator is responsible for adding authorities (groups and roles) to the authenticated user, extracting data from the LDAP repository.
+
+```xml
+<bean id="geostoreLdapProvider"
+		class="it.geosolutions.geostore.services.rest.security.UserLdapAuthenticationProvider">
+		...
+    <constructor-arg>
+        <bean
+            class="it.geosolutions.geostore.services.rest.security.GeoStoreLdapAuthoritiesPopulator">
+            <constructor-arg ref="contextSource" />
+            <!-- groupSearchBase -->
+            <constructor-arg value="ou=groups" />
+            <!-- roleSearchBase -->
+            <constructor-arg value="ou=roles" />
+            <property name="groupSearchFilter" value="(member={0})" />
+            <property name="roleSearchFilter" value="(member={0})" />
+            
+            <property name="rolePrefix" value="ROLE_" />
+            <property name="searchSubtree" value="true" />
+            <property name="convertToUpperCase" value="true" />
+        </bean>
+    </constructor-arg>
+</bean>
+```
+
+The GeoStoreLdapAuthoritiesPopulator can be configured to extract groups from a specific root folder (e.g. ou=groups), using a specific filter (groupSearchFilter) to look for user membership (e.g. member={0}, where {0} is the user dn).
+
+The same can be done for roles, using a different root folder (e.g. ou=roles) and filter (roleSearchFilter). Roles can have a fixed prefix applied to them (e.g. ROLE_).
+
+Note that roles have to match one of the 3 standard GeoStore roles to be accepted (ROLE_ADMIN, ROLE_USER or ROLE_GUEST).
+
+To configure matching at a finer level an authoritiesMapper can be used.
