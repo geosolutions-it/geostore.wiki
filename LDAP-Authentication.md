@@ -32,6 +32,16 @@ Authenticating using an LDAP repository requires:
 ```
 UserLdapAuthenticationProvider is an extension of the standard LdapAuthenticationProvider, implementing automatic synch of users on the Geostore internal database.
 
+ * properly configure the contextSource:
+
+```xml
+<bean id="contextSource" class="org.springframework.security.ldap.DefaultSpringSecurityContextSource">
+    <constructor-arg value="ldap://localhost:389/dc=test,dc=local" />
+</bean>
+```
+
+The contextSource specifies the connection settings to the LDAP repository (host, port, base root).
+
 ## Configuring the Authenticator
 The Authenticator is responsible for credentials checking. 
 
