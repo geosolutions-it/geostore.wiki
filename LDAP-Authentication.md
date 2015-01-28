@@ -107,3 +107,41 @@ The same can be done for roles, using a different root folder (e.g. ou=roles) an
 Note that roles have to match one of the 3 standard GeoStore roles to be accepted (ROLE_ADMIN, ROLE_USER or ROLE_GUEST).
 
 To configure matching at a finer level an authoritiesMapper can be used.
+
+## Attributes mapping
+Optionally, LDAP user attributes can be extracted to fill GeoStore user attributes.
+
+This can be done using:
+ * a userDetailsContextMapper to extract specified attributes from the LDAP user object (the source)
+ * a userMapper to fill specific attributes getting values from the source
+
+```xml
+<bean id="geostoreLdapProvider"
+    class="it.geosolutions.geostore.services.rest.security.UserLdapAuthenticationProvider">
+    ...
+    <property name="userDetailsContextMapper">
+        <bean class="it.geosolutions.geostore.core.security.ldap.CustomAttributesLdapUserDetailsMapper">
+            <constructor-arg>
+                <map>
+                    <entry key="FullName" value="cn"/>
+                </map>
+            </constructor-arg>
+        </bean>
+    </property>
+    <property name="userMapper">
+        <bean class="it.geosolutions.geostore.core.security.ExpressionUserMapper">
+            <constructor-arg>
+                <map>
+                    <entry key="FullName" value="FullName"/>
+                    <entry key="UUID" value="T(java.util.UUID).randomUUID().toString()"/>
+                </map>
+            </constructor-arg>
+        </bean>
+    </property>
+</bean>
+```
+
+In this example the **cn** LDAP attribute is mapped to **FullName** and then used as a GeoStore user attribute.
+Moreover a static attribute (UUID) is created with a random value (usable to create an authkey for GeoServer authentication).
+
+The mapping is done using an ExpressionUserMapper, that can leverage [SpEL expression](http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html).
