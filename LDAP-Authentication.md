@@ -169,4 +169,51 @@ More than one base folder can be specified for groups / roles search. To do that
 ```
 
 ## ActiveDirectory support
-To support Microsoft ActiveDirectory
+To support Microsoft ActiveDirectory some configuration hints are needed:
+
+ * the contextSource needs to specify a username / password combination for a user with browsing permissions on the ActiveDirectory tree (this is because AD doesn't allow anonymous browsing, but browsing is needed for full user bind authentication and authorities population)
+
+```xml
+<bean id="contextSource" class="org.springframework.security.ldap.DefaultSpringSecurityContextSource">
+    <constructor-arg value="ldap://localhost:389/dc=domain,dc=company,dc=local" />
+    <property name="userDn" value="Administrator@domain.company.local"/>
+    <property name="password" value="password"/>
+</bean>
+```
+
+ * specific values are needed for BindAuthenticator base folder (cn=Users) and user search filter (sAMAccountName={0}):
+
+```xml
+<bean
+    class="org.springframework.security.ldap.authentication.BindAuthenticator">
+    ...
+    <property name="userSearch">
+        <bean id="userSearch"
+            class="org.springframework.security.ldap.search.FilterBasedLdapUserSearch">
+            <constructor-arg index="0" value="cn=Users" />
+            <constructor-arg index="1" value="(sAMAccountName={0})" />
+            <constructor-arg index="2" ref="contextSource" />
+        </bean>
+    </property>
+</bean>
+```
+
+ * Administrative groups (also more than one) can be mapped to GeoStore ADMIN role:
+
+```xml
+<bean
+    class="it.geosolutions.geostore.services.rest.security.GeoStoreLdapAuthoritiesPopulator">
+    ...
+    <property name="authoritiesMapper">
+        <bean
+            class="it.geosolutions.geostore.core.security.SimpleGrantedAuthoritiesMapper">
+            <constructor-arg>
+                <map>
+                    <entry key="ROLE_ADMINISTRATORS" value="ROLE_ADMIN"/>
+                    <entry key="ROLE_DOMAIN ADMINS" value="ROLE_ADMIN"/>
+                </map>
+            </constructor-arg>
+        </bean>
+    </property>
+</bean>
+```
