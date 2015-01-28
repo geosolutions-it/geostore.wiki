@@ -100,7 +100,9 @@ The AuthoritiesPopulator is responsible for adding authorities (groups and roles
 </bean>
 ```
 
-The GeoStoreLdapAuthoritiesPopulator can be configured to extract groups from a specific root folder (e.g. ou=groups), using a specific filter (groupSearchFilter) to look for user membership (e.g. member={0}, where {0} is the user dn).
+GeoStoreLdapAuthoritiesPopulator extends the standard LdapAuthoritiesPopulator, implementing automatic synch of group on the Geostore internal database.
+
+GeoStoreLdapAuthoritiesPopulator can be configured to extract groups from a specific root folder (e.g. ou=groups), using a specific filter (groupSearchFilter) to look for user membership (e.g. member={0}, where {0} is the user dn).
 
 The same can be done for roles, using a different root folder (e.g. ou=roles) and filter (roleSearchFilter). Roles can have a fixed prefix applied to them (e.g. ROLE_).
 
@@ -145,3 +147,26 @@ In this example the **cn** LDAP attribute is mapped to **FullName** and then use
 Moreover a static attribute (UUID) is created with a random value (usable to create an authkey for GeoServer authentication).
 
 The mapping is done using an ExpressionUserMapper, that can leverage [SpEL expression](http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html).
+
+## Multiple groups / roles search folders
+More than one base folder can be specified for groups / roles search. To do that, just list them separated by commas.
+
+```xml
+<bean id="geostoreLdapProvider"
+		class="it.geosolutions.geostore.services.rest.security.UserLdapAuthenticationProvider">
+		...
+    <constructor-arg>
+        <bean
+            class="it.geosolutions.geostore.services.rest.security.GeoStoreLdapAuthoritiesPopulator">
+            <constructor-arg ref="contextSource" />
+            <!-- groupSearchBase -->
+            <constructor-arg value="ou=groups,ou=othergroups" />
+            <!-- roleSearchBase -->
+            <constructor-arg value="ou=roles,out=otherroles" />
+        </bean>
+    </constructor-arg>
+</bean>
+```
+
+## ActiveDirectory support
+To support Microsoft ActiveDirectory
