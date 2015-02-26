@@ -4,6 +4,7 @@ In the current version, you can use different methods:
 
 * [Spring Security - Internal DB](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#spring-security) (Auth provider based on DB) by default
 * [Spring Security - LDAP](https://github.com/geosolutions-it/geostore/wiki/LDAP-Authentication) (Auth provider based on LDAP)
+* [Spring Security - Token based authentication filters](https://github.com/geosolutions-it/geostore/wiki/Token-Authentication) (Enables authentication using tokens)
 * [Old methods](https://github.com/geosolutions-it/geostore/wiki/Authorization-section#old-methods)
 
 ### Spring security ###
