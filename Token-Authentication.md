@@ -33,3 +33,32 @@ An internal cache is used to allow fast token validity check. The cache can be c
     <property name="cacheExpiration" value="60"/>
 </bean>
 ```
+
+## User Attribute based token filter
+This filter is implemented by the UserAttributeTokenAuthenticationFilter class and allows to store the token into the GeoStore user object, as an Attribute.
+The name of the attribute to be used can be configured, and by default is UUID.
+
+```xml
+<bean class="it.geosolutions.geostore.services.rest.security.UserAttributeTokenAuthenticationFilter"
+        id="authenticationTokenProcessingFilter">
+    <property name="attributeName" value="UUID"/>
+</bean>
+```
+
+## External Web Service based token filter
+This filter is implemented by the WebServiceTokenAuthenticationFilter class. Token validity is checked calling an external web service (for example the [OpenSDI Session Service](https://github.com/geosolutions-it/OpenSDI-Manager2/wiki/User-Session-Management)).
+
+The url to call can be specified by configuration. The url must contain the **{token}** placeholder that will be replaced by the actual token. 
+
+The service validating the token must return the username bound to the token.
+
+If the username is contained into a complex document (for example XML or JSON) a regular expression can be configured to extract it from the response.
+
+Timeouts for service connection and read can be configured too.
+
+```xml
+<bean class="it.geosolutions.geostore.services.rest.security.WebServiceTokenAuthenticationFilter"
+        id="authenticationTokenProcessingFilter">
+    <property name="attributeName" value="UUID"/>
+</bean>
+```
