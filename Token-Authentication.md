@@ -52,13 +52,17 @@ The url to call can be specified by configuration. The url must contain the **{t
 
 The service validating the token must return the username bound to the token.
 
-If the username is contained into a complex document (for example XML or JSON) a regular expression can be configured to extract it from the response.
+If the username is contained into a complex document (for example XML or JSON) a regular expression can be configured to extract it from the response. The username will be taken as the first matching group of the regular expression.
 
-Timeouts for service connection and read can be configured too.
+Timeouts for service connection and reading can be configured too.
 
 ```xml
 <bean class="it.geosolutions.geostore.services.rest.security.WebServiceTokenAuthenticationFilter"
         id="authenticationTokenProcessingFilter">
-    <property name="attributeName" value="UUID"/>
+    <property name="url" value="http://<server>:<port>/<app>/mvc/session/username/{token}"/>
+    <property name="searchUser" value="^(.*)$"/>
+    <property name="connectTimeout" value="5"/>
+    <property name="readTimeout" value="10"/>
 </bean>
 ```
+
