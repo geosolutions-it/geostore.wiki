@@ -65,4 +65,8 @@ Timeouts for service connection and reading can be configured too.
     <property name="readTimeout" value="10"/>
 </bean>
 ```
+### Examples of regular expressions
 
+ * `^\\s*(.*)\\s*$`: all text trimming spaces at both ends
+ * `^.*?\"user\"\\s*:\\s*\"([^\"]+)\".*$`: json response where the username is contained in a property named user
+ * `^.*?<username>(.*?)</username>.*$`: xml response where the username is contained in a tag named username
