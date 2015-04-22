@@ -56,17 +56,41 @@ If the username is contained into a complex document (for example XML or JSON) a
 
 Timeouts for service connection and reading can be configured too.
 
+An optional autoCreateUser property (defaults to false) allows automatic creation of unexisting users.
+
+Newly created users will be given a role of USER, a null password, and an empty list of groups (except for the default everyone group).
+
+An optional enableAutoCreatedUsers allows to disable newly created users (to introduce a validation step). The default is true.
+
+An optional userMapper allows to fetch attributes automatically from the web service response.
+
+Currently a JSONExpressionUserMapper is available for services producing a JSON response.
+
 ```xml
 <bean class="it.geosolutions.geostore.services.rest.security.WebServiceTokenAuthenticationFilter"
         id="authenticationTokenProcessingFilter">
     <property name="url" value="http://<server>:<port>/<app>/mvc/session/username/{token}"/>
     <property name="searchUser" value="^(.*)$"/>
+    <property name="autoCreateUser" value="true"/>
+    <property name="enableAutoCreatedUsers" value="true"/>
     <property name="connectTimeout" value="5"/>
     <property name="readTimeout" value="10"/>
+    <property name="userMapper" ref="oauthmapper"/>
+</bean>
+
+<bean class="it.geosolutions.geostore.core.security.JSONExpressionUserMapper"
+    id="oauthmapper">
+    <constructor-arg>
+        <map>
+            <entry key="email" value="email"/>
+            <entry key="logintype" value="'google'"/>
+            <entry key="UUID" value="T(java.util.UUID).randomUUID().toString()"/>
+        </map>
+    </constructor-arg>
 </bean>
 ```
-### Examples of regular expressions
+### Examples of searchUser regular expressions
 
  * `^\\s*(.*)\\s*$`: all text trimming spaces at both ends
- * `^.*?\"user\"\\s*:\\s*\"([^\"]+)\".*$`: json response where the username is contained in a property named user
+ * `^.*?\"user\"\s*:\s*\"([^\"]+)\".*$`: json response where the username is contained in a property named user
  * `^.*?<username>(.*?)</username>.*$`: xml response where the username is contained in a tag named username
