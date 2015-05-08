@@ -170,3 +170,8 @@ In order to run GeoStore, enter into the directory `src/server/web/app` and run 
 mvn jetty:run
 ```
 adding the extjs profile `-Pextjs` if needed.
+
+Example for GeoStore with ExtJS and PostgreSQL support:
+```
+mvn jetty:run -Pextjs,postgres
+```
