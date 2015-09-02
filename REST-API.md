@@ -27,11 +27,11 @@
 * `/users/user/{id}`               PUT
 * `/users/user/{id}`               DELETE
 * `/users/user/{id}`               GET
-* `/users/search/{name}`           GET
+* `/users/search/{name}[?includeAttributes=false]`           GET
 * `/users/`                        GET (get all with paging)
 * `/users/count/{nameLike}`        GET
-* `/users/user/details`            GET
-* `/users/serach/list/{nameLike}`  GET
+* `/users/user/details`            GET (current user)
+* `/users/search/list/{nameLike}`  GET
 
 ## /usergroups
 
