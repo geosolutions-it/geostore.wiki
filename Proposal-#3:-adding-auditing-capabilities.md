@@ -14,10 +14,12 @@ The auditing capabilities should not have a significant impact on the applicatio
 
 ## Proposal
 We propose to:
+
 * intercept the requests to the REST endpoints and produce auditing information using the request data and available execution data;
 * implement a non blocking file output strategy, i.e. the auditing module will not block on heavy load;
 * implement a customizable output format based based on templating;
-* fine-grained configuration that will allow the activation or deactivation of auditioning capabilities per REST endpoint;
+* fine-grained configuration that will allow the activation or deactivation of auditing capabilities per REST endpoint;
+
 The [auting module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be used as an example.
 
 ## Roadmap
