@@ -25,7 +25,7 @@ External dependencies:
 * [Apache Common IO](https://commons.apache.org/proper/commons-io/)
 * [Apache FreeMarker](http://freemarker.incubator.apache.org/)
 
-The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be used as an example.
+The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be viewed as an example.
 
 ## Roadmap
 ## Related Issues
