@@ -17,7 +17,7 @@ We propose to:
 
 * intercept the requests to the REST endpoints and produce auditing information using the request data and available execution data;
 * implement a non blocking file output strategy, i.e. the auditing module will not block on heavy load;
-* implement a customizable output format based based on templating;
+* implement a customizable output format based on templating;
 * fine-grained configuration that will allow the activation or deactivation of auditing capabilities per REST endpoint;
 
 External dependencies:
