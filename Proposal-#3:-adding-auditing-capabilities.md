@@ -14,9 +14,9 @@ The auditing capabilities should not have a significant impact on the applicatio
 
 ## Proposal
 We propose to implement an auditing module to GeoStore with the following capabilities:
-*
-*
-*
+* 
+* 
+* 
 The [auting module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be used as an example.
 
 ## Roadmap
