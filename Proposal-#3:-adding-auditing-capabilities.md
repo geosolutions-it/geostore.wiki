@@ -1,4 +1,4 @@
-The goal of this proposal is to add auditing capabilities to Geostore. The terms auditing, monitoring and logging are often used interchangeably but they have different goals:
+The goal of this proposal is to add auditing capabilities to GeoStore. The terms auditing, monitoring and logging are often used interchangeably but they have different goals:
 
 * auditing: allow us to understand how the external world interact with our application;
 * monitoring: give us information related to the internal execution of our application;
@@ -13,6 +13,12 @@ Auditing information is typically consumed by third-party applications that will
 The auditing capabilities should not have a significant impact on the application performance. Furthermore, it should be possible to enable or disable the auditing capabilities during runtime. 
 
 ## Proposal
+We propose to implement an auditing module to GeoStore with the following capabilities:
+*
+*
+*
+The [auting module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be used as an example.
+
 ## Roadmap
 ## Related Issues
 ## Releated Pull Requests
