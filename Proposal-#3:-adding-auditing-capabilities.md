@@ -29,4 +29,5 @@ The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/exte
 
 ## Roadmap
 ## Related Issues
-## Releated Pull Requests
+https://github.com/geosolutions-it/geostore/issues/128
+## Related Pull Requests
