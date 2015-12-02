@@ -8,7 +8,9 @@ That say, if we want to known which is the user that spend more time on a certai
 
 In a typical system, auditing information is produced intercepting externals requests to the system. The auditing information is composed of the information contained in the request itself and the information produced during is execution, for example the result code for an HTTP request is only available after the request execution.
 
-Auditing information is typically consumed by third-party applications that will produces reports or provide a user friend visualization of the data. 
+Auditing information is typically consumed by third-party applications that will produces reports or provide a user friendly visualization of the data. Keeping this in mind it can be useful to have a customizable output format.
+
+The auditing capabilities should not have a significant impact on the application performance. Furthermore, it should be possible to enable or disable the auditing capabilities during runtime. 
 
 ## Proposal
 ## Roadmap
