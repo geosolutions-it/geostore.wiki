@@ -20,7 +20,12 @@ We propose to:
 * implement a customizable output format based based on templating;
 * fine-grained configuration that will allow the activation or deactivation of auditing capabilities per REST endpoint;
 
-The [auting module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be used as an example.
+External dependencies:
+
+* [Apache Common IO](https://commons.apache.org/proper/commons-io/)
+* [Apache FreeMarker](http://freemarker.incubator.apache.org/)
+
+The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be used as an example.
 
 ## Roadmap
 ## Related Issues
