@@ -27,7 +27,7 @@ The non blocking file output strategy will be implemented as a simple producer\c
 
 The customization of the output format will be implemented using the [Apache FreeMarker](http://freemarker.incubator.apache.org/) template engine.
 
-No alterations will be made to the current code.
+No alterations will be made to the current source code.
 
 The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be viewed as an example.
 
