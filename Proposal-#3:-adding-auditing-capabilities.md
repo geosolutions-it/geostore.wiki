@@ -23,14 +23,11 @@ We propose to implement an auditing module for GeoStore that will be tied to the
 
 Since GeoStore REST support is build on top of Apache CFX the existing [interceptors mechanism](http://cxf.apache.org/docs/interceptors.html) will be used to intercept and extract the auditing information from the HTTP requests.
 
-The non blocking file output strategy will be implemented as a simple producer\consumer architecture. The producers will be the interceptors and the consumers will be responsible to write the auditing information to the output files. The buffer between them will be implemented using a Java ConcurrentLinkedQueue.
+The non blocking file output strategy will be implemented as a simple producer\consumer architecture. The producers will be the interceptors and the consumers will be responsible to write the auditing information to the output files. The buffer between them will be implemented using a [Java ConcurrentLinkedQueue](https://docs.oracle.com/javase/6/docs/api/java/util/concurrent/ConcurrentLinkedQueue.html).
+
+The customization of the output format will be implemented using the [Apache FreeMarker](http://freemarker.incubator.apache.org/) template engine.
 
 No alterations will be made to the current code.
-
-External dependencies:
-
-* [Apache Common IO](https://commons.apache.org/proper/commons-io/)
-* [Apache FreeMarker](http://freemarker.incubator.apache.org/)
 
 The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be viewed as an example.
 
