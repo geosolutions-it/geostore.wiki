@@ -27,11 +27,24 @@ The non blocking file output strategy will be implemented as a simple producer\c
 
 The customization of the output format will be implemented using the [Apache FreeMarker](http://freemarker.incubator.apache.org/) template engine.
 
+The fine grained control over which REST end points should produce auditing information will be implemented as simple configuration properties. 
+
 No alterations will be made to the current source code.
 
 The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/extensions/monitoring/audit.html) can be viewed as an example.
 
 ## Roadmap
+
+Milestone1
+Implement the interceptor mechanism and the non blocking output file strategy. Write documentation about how to configure the auditing module.
+
+Estimation 1 day.
+
+Milestone2
+Output customization and fine grained control over which REST end points should produce auditing information. Complete the documentation.
+
+Estimation 1 day.
+
 ## Related Issues
 https://github.com/geosolutions-it/geostore/issues/128
 ## Related Pull Requests
