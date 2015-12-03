@@ -13,12 +13,19 @@ Auditing information is typically consumed by third-party applications that will
 It is crucial that the auditing capabilities should not have an impact on the application performance. Furthermore, it should be possible to enable or disable the auditing capabilities during runtime. 
 
 ## Proposal
-We propose to:
+We propose to implement an auditing module for GeoStore that will be tied to the REST end points. The work to be done can be divided in five major tasks:
 
-* intercept the requests to the REST endpoints and produce auditing information using the request data and available execution data;
-* implement a non blocking file output strategy, i.e. the auditing module will not block on heavy load;
-* implement a customizable output format based on templating;
-* fine-grained configuration that will allow the activation or deactivation of auditing capabilities per REST endpoint;
+* intercepting the HTTP requests and extract the needed auditing information from them
+* implementing a non blocking output file strategy with support for automatic rollings
+* allow the customization of the output format using some kind of templating
+* allow fine grained control over which REST end points should produce auditing information
+* update GeoStore documentation about how to configure the auditing module and customize the output
+
+Since GeoStore REST support is build on top of Apache CFX the existing [interceptors mechanism](http://cxf.apache.org/docs/interceptors.html) will be used to intercept and extract the auditing information from the HTTP requests.
+
+The non blocking file output strategy will be implemented as a simple producer\consumer architecture. The producers will be the interceptors and the consumers will be responsible to write the auditing information to the output files. The buffer between them will be implemented using a Java ConcurrentLinkedQueue.
+
+No alterations will be made to the current code.
 
 External dependencies:
 
