@@ -35,12 +35,12 @@ The [auditing module of GeoServer](http://docs.geoserver.org/stable/en/user/exte
 
 ## Roadmap
 
-Milestone1
+### Milestone1
 Implement the interceptor mechanism and the non blocking output file strategy. Write documentation about how to configure the auditing module.
 
 Estimation 1 day.
 
-Milestone2
+### Milestone2
 Output customization and fine grained control over which REST end points should produce auditing information. Complete the documentation.
 
 Estimation 1 day.
