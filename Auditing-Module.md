@@ -23,3 +23,46 @@ auditing.output.files.extension=xml
 ## Templates
 
 The auditing output can be configured using Apache FreeMarker template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
+
+Follow examples of the three templates that contain all the possible values.
+
+### Header 
+
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<Requests>
+```
+### Body 
+
+```
+<#escape x as x?xml>
+<Request id="${id!""}">
+   <HttpMethod>${httpMethod!""}</HttpMethod>
+   <Path>${path!""}</Path>
+   <BasePath>${basePath!""}</BasePath>
+   <QueryString>${queryString!""}</QueryString>
+   <RemoteAddr>${remoteAddr!""}</RemoteAddr>
+   <RemoteHost>${remoteHost!""}</RemoteHost>
+   <RemoteUser>${remoteUser!""}</RemoteUser>
+   <Host>${host}</Host>
+   <#if bodyAsString??>
+      <Body>
+         ${bodyAsString}
+      </Body>
+   </#if>
+   <#if failed??>
+      <Failed>true</Failed>
+      <ErrorMessage>${errorMessage!""}</ErrorMessage>
+   <#else>
+      <Failed>false</Failed>
+   </#if>
+   <ResponseStatus>${responseStatus!""}</ResponseStatus>
+</Request>
+</#escape>
+```
+### Footer 
+
+```
+</Requests>
+```
+
