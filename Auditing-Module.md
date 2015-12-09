@@ -12,6 +12,8 @@ An environment variable or a Java property variable of name AUDITING_CONF must e
 
 The configuration file must contain the following properties: 
 
+gfgf
+
 `auditing.enable=true`
 `auditing.templates.directory=/opt/geostore/conf/templates`
 `auditing.output.directory=/var/geostore/auditing`
