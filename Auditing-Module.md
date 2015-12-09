@@ -1,9 +1,9 @@
-## Building GeoStore with auditing support
+## Building
 
 Enter the src/ directory and launch:
 
 `mvn clean install -Pauditing`
 
-## Configuring the module
+## Configuring
 
-## Templates examples
+## Templates
