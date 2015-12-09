@@ -12,13 +12,12 @@ An environment variable or a Java property variable of name AUDITING_CONF must e
 
 The configuration file must contain the following properties: 
 
-
-
-`auditing.enable=true`
-`auditing.templates.directory=/opt/geostore/conf/templates`
-`auditing.output.directory=/var/geostore/auditing`
-`auditing.templates.version=1`
-`auditing.max.requests.per.file=100`
-`auditing.output.files.extension=xml`
-
+```
+auditing.enable=true
+auditing.templates.directory=/opt/geostore/conf/templates
+auditing.output.directory=/var/geostore/auditing
+auditing.templates.version=1
+auditing.max.requests.per.file=100
+auditing.output.files.extension=xml
+```
 ## Templates
