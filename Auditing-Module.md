@@ -21,3 +21,5 @@ auditing.max.requests.per.file=100
 auditing.output.files.extension=xml
 ```
 ## Templates
+
+The auditing output can be configured using Apache FreeMarker template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
