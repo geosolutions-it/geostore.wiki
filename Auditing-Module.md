@@ -45,18 +45,12 @@ Follow examples of the three templates that contain all the possible values.
    <RemoteHost>${remoteHost!""}</RemoteHost>
    <RemoteUser>${remoteUser!""}</RemoteUser>
    <Host>${host}</Host>
-   <#if bodyAsString??>
-      <Body>
-         ${bodyAsString}
-      </Body>
-   </#if>
    <#if failed??>
-      <Failed>true</Failed>
-      <ErrorMessage>${errorMessage!""}</ErrorMessage>
+   <Failed>true</Failed>
+   <ErrorMessage>${errorMessage!""}</ErrorMessage>
    <#else>
-      <Failed>false</Failed>
+   <Failed>false</Failed>
    </#if>
-   <ResponseStatus>${responseStatus!""}</ResponseStatus>
 </Request>
 </#escape>
 ```
