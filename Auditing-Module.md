@@ -8,7 +8,7 @@ Enter the src/ directory and launch:
 
 An environment variable or a Java property variable of name AUDITING_CONF must exist and point to a valid configuration file:
 
-`-DAUDITING_CONF="/opt/geostore/conf/auditing.properties"`
+`-DGEOSTORE_AUDITING_CONF="/opt/geostore/conf/auditing.properties"`
 
 The configuration file must contain the following properties: 
 
@@ -44,13 +44,20 @@ Follow examples of the three templates that contain all the possible values.
    <RemoteAddr>${remoteAddr!""}</RemoteAddr>
    <RemoteHost>${remoteHost!""}</RemoteHost>
    <RemoteUser>${remoteUser!""}</RemoteUser>
+   <UserName>${userName!""}</UserName>
+   <UserRole>${userRole!""}</UserRole>
+   <UserGroups>${userGroups!""}</UserGroups>
    <Host>${host}</Host>
+   <#if bodyAsString??>
+   <Body>${bodyAsString}</Body>
+   </#if>
    <#if failed??>
    <Failed>true</Failed>
    <ErrorMessage>${errorMessage!""}</ErrorMessage>
    <#else>
    <Failed>false</Failed>
    </#if>
+   <ResponseStatus>${responseStatus!""}</ResponseStatus>
 </Request>
 </#escape>
 ```
