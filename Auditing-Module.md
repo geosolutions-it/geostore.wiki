@@ -6,7 +6,7 @@ Enter the src/ directory and launch:
 
 ## Configuring
 
-An environment variable or a Java property variable of name AUDITING_CONF must exist and point to a valid configuration file:
+An environment variable or a Java property variable of name GEOSTORE_AUDITING_CONF must exist and point to a valid configuration file:
 
 `-DGEOSTORE_AUDITING_CONF="/opt/geostore/conf/auditing.properties"`
 
