@@ -58,6 +58,11 @@ Follow examples of the three templates that contain all the possible values.
    <Failed>false</Failed>
    </#if>
    <ResponseStatus>${responseStatus!""}</ResponseStatus>
+   <ResponseContentType>${responseContentType!""}</ResponseContentType>
+   <ResponseLength>${responseLength!""}</ResponseLength>
+   <StartTime>${startTime!""}</StartTime>
+   <EndTime>${endTime!""}</EndTime>
+   <TotalTime>${totalTime!""}</TotalTime>
 </Request>
 </#escape>
 ```
