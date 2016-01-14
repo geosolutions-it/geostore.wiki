@@ -47,7 +47,11 @@ auditing.output.files.extension=xml
 
 The auditing output format can be configured using [Apache FreeMarker](http://freemarker.incubator.apache.org/) template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
 
-Those are the properties that will be available:
+Those are the variables (auditing information related to an executed request) that will be available and can be used in the templates:
+
+* **httpMethod**: the HTTP method of the request
+* **path**: the full path of a request
+* **basePath**: the base path of the request
 
 Follow examples of the three templates that contain all the possible values.
 
