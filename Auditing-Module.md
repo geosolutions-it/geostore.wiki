@@ -60,8 +60,8 @@ Follow examples of the three templates that contain all the possible values.
    <ResponseStatus>${responseStatus!""}</ResponseStatus>
    <ResponseContentType>${responseContentType!""}</ResponseContentType>
    <ResponseLength>${responseLength!""}</ResponseLength>
-   <StartTime>${startTime!""}</StartTime>
-   <EndTime>${endTime!""}</EndTime>
+   <StartTime>${(startTime?number?number_to_datetime?iso_utc_ms)!""}</StartTime>
+   <EndTime>${(endTime?number?number_to_datetime?iso_utc_ms)!""}</EndTime>
    <TotalTime>${totalTime!""}</TotalTime>
 </Request>
 </#escape>
