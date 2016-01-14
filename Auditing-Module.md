@@ -119,7 +119,9 @@ Follow examples of the three templates that contain all the possible values.
 ```
 ## Output files
 
-The produced files will be wrote to the configured output directory. The current output file name will be `audit-geostore.extension`.The rolled output files names will follow the pattern `audit-geostore-yyyymmdd-index.extension`. Files will be automatically rolled at the end of each day or when the max number of requests per file is reached. When the application starts if an output file exists it will be automatically rolled. Follow an example of the files than can exists in the output directory:
+The produced files will be wrote to the configured output directory. The current output file name will be `audit-geostore.extension`.The rolled output files names will follow the pattern `audit-geostore-yyyymmdd-index.extension`. Files will be automatically rolled at the end of each day or when the max number of requests per file is reached. When the application starts if an output file exists it will be automatically rolled. 
+
+Follow an example of the files than can exists in the output directory:
 
 ```
 audit-geostore-20160113-1.xml
