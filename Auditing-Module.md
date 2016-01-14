@@ -33,6 +33,8 @@ The configuration file must contain the following properties:
 
 All this properties are **mandatory** if one of this properties is missing an exception will be throw specifying which property is missing.
 
+Follow the example of a configuration file:
+
 ```
 auditing.enable=true
 auditing.templates.directory=/opt/geostore/conf/templates
