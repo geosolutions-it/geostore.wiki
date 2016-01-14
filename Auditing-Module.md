@@ -1,10 +1,10 @@
 ## Building
 
-The auditing module is activated by the Maven profile `auditing`. To build geostore with auditing capabilities enter the src/ directory and launch:
+The auditing module is activated by the Maven profile `auditing`. To build geostore with auditing capabilities enabled enter the src/ directory and launch:
 
 `mvn clean install -Pauditing`
 
-To run the application from Maven with the auditing capabilities you also need the profile:
+To run the application from Maven with the auditing capabilities enabled you also need the profile:
 
 `mvn jetty:run -Pauditing`
 
