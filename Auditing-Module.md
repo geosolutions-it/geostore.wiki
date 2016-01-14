@@ -4,7 +4,7 @@ The auditing module is activated by the Maven profile `auditing`. To build geost
 
 `mvn clean install -Pauditing`
 
-To run the application from Maven with Jetty you also need the profile:
+To run the application from Maven with the auditing capabilities you also need the profile:
 
 `mvn jetty:run -Pauditing`
 
