@@ -47,16 +47,28 @@ auditing.output.files.extension=xml
 
 The auditing output format can be configured using [Apache FreeMarker](http://freemarker.incubator.apache.org/) template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
 
-The auditing information is produced per request. Consider the following request as an example:
-
-`curl -u admin:admin -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>username</name><newPassword>password</newPassword><role>USER</role></User>' http://localhost:9191/geostore/rest/users/user/155`
-
-
 Those are the variables (auditing information related to an executed request) that will be available and can be used in the templates:
 
 * **httpMethod**: the HTTP method of the request
-* **path**: the full path of a request
-* **basePath**: the base path of the request
+* **path**: the full path of a request, for example `users/user/100`
+* **basePath**: the base path of the request, for example `users`
+* **queryString**: the query string of the request 
+* **remoteAddr**: the IP address of the client
+* **remoteHost**: the host name of the client 
+* **remoteUser**: full client login information, for example `User[id=2, name=admin, group=[UserGroup[id=1, groupName=everyone,admin]], role=ADMIN]`
+* **userName**: the user name of the client, for example `admin`
+* **userRole**: the role name of the user, for example `ADMIN`
+* **userGroups**: the groups of the client, for example `everyone,admin`
+* **host**: the name of the host who receive the request
+* **bodyAsString**: the body of the request as a string
+* **failed**: true if the request execution produced an exception
+* **errorMessage**: if the request execution produced an exception this will contain the exception description
+* **responseStatus**: the HTTP code of the response
+* **responseContentType**: the content type of the response, for example `text/plain`
+* **responseLength**: the length of the response in bytes
+* **startTime**: the request start execution time in milliseconds
+* **endTime**: the request end execution time in milliseconds
+* **totalTime**: the request total execution time in milliseconds
 
 Follow examples of the three templates that contain all the possible values.
 
