@@ -22,11 +22,11 @@ If the variable above is not defined the auditing capabilities will be disabled.
 
 The configuration file must contain the following properties: 
 
-* auditing.enable: allow to disable or enable the auditing capabilities
-* auditing.templates.directory: point to a directory that should contain the templates
-* auditing.output.directory: point to the directory that should contain the produced audit information files
-* auditing.templates.version: specifies the version of the current templates
-* auditing.max.requests.per.file: specifies the max number of request per file
+* **auditing.enable**: allow to disable or enable the auditing capabilities
+* **auditing.templates.directory**: point to a directory that should contain the templates
+* **auditing.output.directory**: point to the directory that should contain the produced audit information files
+* **auditing.templates.version**: specifies the version of the current templates
+* **auditing.max.requests.per.file**: specifies the max number of request per file
 * auditing.output.files.extension: allow to define the file extension of the produced audit information files
 
 All this properties are mandatory if one of this properties is missing an exception will be throw specifing wich property is missing.
