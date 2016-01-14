@@ -7,6 +7,7 @@ How to?
 * `Interact with Geostore from client Application <Interact-with-Geostore-from-client-Application>`_
 * `Inizialize User and Categories <Inizialize-User-and-Categories>`_
 * `GeoStore Database Migration <GeoStore-Database-Migration>`_
+* `Auditing Module <Auditing-Module>`_
 
 Services API
 ------------
