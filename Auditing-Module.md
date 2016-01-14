@@ -1,6 +1,6 @@
 ## Building
 
-Auditing module is activated by Maven profile `auditing`. To build with audit support enable enter the src/ directory and launch:
+The auditing module is activated by a Maven profile `auditing`. To build with audit support enable enter the src/ directory and launch:
 
 `mvn clean install -Pauditing`
 
