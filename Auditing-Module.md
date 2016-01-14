@@ -10,7 +10,9 @@ To run the application from Maven with the auditing capabilities enabled you als
 
 ## Configuring
 
-An OS environment variable or a Java property variable of name GEOSTORE_AUDITING_CONF must exist and point to a valid configuration file. For example as a java property variable:
+An OS environment variable or a Java property variable of name GEOSTORE_AUDITING_CONF must exist and point to a valid configuration file.
+
+For example as a java property variable:
 
 `-DGEOSTORE_AUDITING_CONF="/opt/geostore/conf/auditing.properties"`
 
@@ -18,7 +20,7 @@ and as Linux environment variable:
 
 `export GEOSTORE_AUDITING_CONF="/opt/geostore/conf/auditing.properties"`
 
-If the variable above is not defined the auditing capabilities will be disabled. No exception will be throw, but an warning will appear in the application log file.
+**If the variable above is not defined the auditing capabilities will be disabled.** No exception will be throw, but an warning will appear in the application log file.
 
 The configuration file must contain the following properties: 
 
