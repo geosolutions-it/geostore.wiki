@@ -45,7 +45,9 @@ auditing.output.files.extension=xml
 ```
 ## Templates
 
-The auditing output can be configured using Apache FreeMarker template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
+The auditing output format can be configured using [Apache FreeMarker](http://freemarker.incubator.apache.org/) template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
+
+Those are the properties that will be available:
 
 Follow examples of the three templates that contain all the possible values.
 
