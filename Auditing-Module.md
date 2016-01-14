@@ -47,6 +47,11 @@ auditing.output.files.extension=xml
 
 The auditing output format can be configured using [Apache FreeMarker](http://freemarker.incubator.apache.org/) template language. Three templates are required `header.ftl`, `body.ftl` and `footer.ftl` and should be present on the templates directory.
 
+The auditing information is produced per request. Consider the following request as an example:
+
+`curl -u admin:admin -XPUT -H 'Content-type: text/xml' -d '<User><attribute><name>attr3</name><value>value updated</value></attribute><attribute><name>attr4</name><value>98765</value></attribute><name>username</name><newPassword>password</newPassword><role>USER</role></User>' http://localhost:9191/geostore/rest/users/user/155`
+
+
 Those are the variables (auditing information related to an executed request) that will be available and can be used in the templates:
 
 * **httpMethod**: the HTTP method of the request
