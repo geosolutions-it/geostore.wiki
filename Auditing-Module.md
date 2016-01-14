@@ -18,7 +18,7 @@ and as Linux environment variable:
 
 `export GEOSTORE_AUDITING_CONF="/opt/geostore/conf/auditing.properties"`
 
-If the variable above is not defined the auditing capabilities will be deactivated without an exception, but an warning will appear in the log application log file.
+If the variable above is not defined the auditing capabilities will be disabled. No exception will bethrow, but an warning will appear in the application log file.
 
 The configuration file must contain the following properties: 
 
