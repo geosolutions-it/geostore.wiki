@@ -27,9 +27,9 @@ The configuration file must contain the following properties:
 * **auditing.output.directory**: defines the directory that should contain the produced audit information files
 * **auditing.templates.version**: specifies the version of the current templates
 * **auditing.max.requests.per.file**: specifies the max number of request per file
-* auditing.output.files.extension: allow to define the file extension of the produced audit information files
+* **auditing.output.files.extension**: allow to define the file extension of the produced audit information files
 
-All this properties are mandatory if one of this properties is missing an exception will be throw specifying which property is missing.
+All this properties are **mandatory** if one of this properties is missing an exception will be throw specifying which property is missing.
 
 ```
 auditing.enable=true
