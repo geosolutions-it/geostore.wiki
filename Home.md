@@ -12,7 +12,7 @@ Continuous Integration via Jenkins is runnig for the Master branch (1.3.x) [here
 
 Documentation 
 -------------
-* [Documentation page](wiki/Documentation-index)
+For more information check the [GeoStore wiki](https://github.com/geosolutions-it/geostore/wiki/Documentation-index).
 
 License
 ------------
