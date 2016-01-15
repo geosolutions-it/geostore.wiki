@@ -8,7 +8,7 @@ You can [download](http://maven.geo-solutions.it/it/geosolutions/geostore/geosto
 
 ### Continuous Integration and Nightly Builds
 
-Continuous Integration via Jenkins is runnig for the Master branch (1.3.x) [here](http://geoserver.geo-solutions.it/jenkins/view/GeoStore/). Nightly Builds for the same branch can be downloaded [here](http://geoserver.geo-solutions.it/geostore/).
+Continuous Integration via Jenkins is runnig for the Master branch (1.4.x). Nightly Builds for this same branch can be downloaded [here](http://build.geo-solutions.it/geostore/downloads/1.4.x/).
 
 Documentation 
 -------------
