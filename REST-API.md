@@ -1,6 +1,8 @@
 ## /data
 
 * `/data/{id}`                PUT GET DELETE
+* `/data/{id}/raw`            GET  
+  (query param `decode` in GET method accepts `base64` value, for making the service return decoded data)
 
 ## /resources
 
