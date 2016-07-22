@@ -2,7 +2,11 @@
 
 * `/data/{id}`                PUT GET DELETE
 * `/data/{id}/raw`            GET  
-  (query param `decode` in GET method accepts `base64` value, for making the service return decoded data)
+  * param `decode`: (optional) decodes the raw content before returning it. 
+     Available values:
+     * `base64`: decode the whole blob as a base64 encoded string an return binary data
+     * `datauri`: check the format of the data URI, decodes it an returns the decoded data with the proper 
+       `Content-type` header.
 
 ## /resources
 
