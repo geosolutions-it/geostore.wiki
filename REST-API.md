@@ -80,6 +80,19 @@ These calls simplify some client side operations, avoiding the use of XML filter
 
 * ~~`/misc/getdata?categoryname={cname}&resourcename={rname}`~~
 
+## /extjs
+
+Operations mainly used by a JS frontend.
+
+* `/extjs/search/{nameLike}` **GET**
+* `/extjs/search/category/{categoryName}` **GET**
+* `/extjs/search/category/{categoryName}/{resourceNameLike}` **GET**
+* `/extjs/search/category/{categoryName}/{resourceNameLike}/{extraAttributes}` **GET**
+* `/extjs/search/list` **GET**
+* `/extjs/search/users/{nameLike}` **GET**
+* `/extjs/search/groups/{nameLike}` **GET**
+* `/extjs/resource/{id}` **GET** retrieve a ShortResource (basic resource info + auth info)
+
 ## /backup
 
 * `/backup/full`  GET  
