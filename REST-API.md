@@ -19,7 +19,8 @@
 * `/resources/count/{namelike}`        GET
 * `/resources/resource/{id}/attributes`    GET
 * `/resources/resource/{id}/attributes/{name}`        GET
-* `/resources/resource/{id}/attributes/{name}/{value}`    PUT
+* `/resources/resource/{id}/attributes/{name}/{value}`    **PUT** Replaces or creates an attribute of `STRING` type
+* `/resources/resource/{id}/attributes/{name}/{value}/{type}` **PUT** Replaces or creates an attribute of a given type. Type = `STRING` | `NUMBER` | `DATE`
 
 ## /categories
 
