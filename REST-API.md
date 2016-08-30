@@ -41,6 +41,7 @@
 * `/users/search/list/{nameLike}`  GET
 
 ## /usergroups
+(Admin only, other users will get empty responses)
 
 * `/usergroups/`                    POST (Insert a UserGroup)
 * `/usergroups/group/{id}`          DELETE (delete an UserGroup)
