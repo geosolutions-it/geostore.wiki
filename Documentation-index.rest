@@ -3,6 +3,7 @@ How to?
 
 * `Building instructions <Building-instructions>`_
 * `Configure the DBMS <Configure-the-DBMS>`_
+* `Configure the database connection using JNDI <Configure-database-connection-through-JNDI>`_
 * `Externalize database configuration <How-to-Externalize-database-configuration>`_
 * `Interact with Geostore from client Application <Interact-with-Geostore-from-client-Application>`_
 * `Inizialize User and Categories <Inizialize-User-and-Categories>`_
