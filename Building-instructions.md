@@ -15,7 +15,7 @@ for build geostore with the default profile wich provide support only for H2 DBM
 
 Once you have finished the build process, go into geostore\src\server\web\app and type the command:
 
-    #geostore/src/server/web/app$ mvn jetty:run
+    #geostore/src/web/app$ mvn jetty:run
 
 this command launch geostore in jetty Servlet container, you can see the exposed service at URL:
 
@@ -147,7 +147,7 @@ mvn clean install -Dovrdir=postgres -Pextjs,postgres
 ```
 
 The maven install command will create a .war file: 
-   * `src/server/web/app/target/geostore.war` : the geostore service
+   * `src/web/app/target/geostore.war` : the geostore service
 
 It will also make available the GeoStore client jar as maven artifact
 ```
