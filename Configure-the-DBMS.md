@@ -16,4 +16,4 @@ or
 
 Under the path _geostore/src/server/web/app/src/main/resources/db-conf_ you can find the properties file that contains the configuration for the selected db. Be carefull when modify that properties.
 
-**For Developers**: you can override the default config loaded by jetty by changing the file _geostore/src/web/app/src/main/resources/geostore-datasource-ovr.properties_
+**For Developers**: you can override the default config loaded by jetty by changing the file _src\core\persistence\target\test-classes\postgres\geostore-datasource-ovr.properties_
