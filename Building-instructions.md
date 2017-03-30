@@ -13,7 +13,7 @@ If your git working directory is called _geostore_, enter in the sub directory _
 
 for build geostore with the default profile wich provide support only for H2 DBMS configured to run in-memory.
 
-Once you have finished the build process, go into geostore\src\server\web\app and type the command:
+Once you have finished the build process, go into geostore\src\web\app and type the command:
 
     #geostore/src/web/app$ mvn jetty:run
 
@@ -163,7 +163,7 @@ It will also make available the GeoStore client jar as maven artifact
 
 You can run the webapp using the embedded Jetty http server.
 
-In order to run GeoStore, enter into the directory `src/server/web/app` and run the command
+In order to run GeoStore, enter into the directory `src/web/app` and run the command
 ```
 mvn jetty:run
 ```
