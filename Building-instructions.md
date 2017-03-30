@@ -171,5 +171,5 @@ adding the extjs profile `-Pextjs` if needed.
 
 Example for GeoStore with ExtJS and PostgreSQL support:
 ```
-mvn jetty:run -Pextjs,postgres
+mvn jetty:run -Dovrdir=postgres -Pextjs,postgres
 ```
