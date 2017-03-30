@@ -49,6 +49,7 @@ Note that you are logging in postgres as user`geostore`, so you will be asked fo
 
    4. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geostore db, geostore_test schema; it will create the base tables, indices, etc. 
 ```
+C:\currentDir>set PGOPTIONS="--search_path=geostore_test"
 C:\currentDir>psql -U geostore_test -d geostore -f YOUR_GEOSTORE_DIR/doc/sql/002_create_schema_postgres.sql
 ```
 Note that you are logging in postgres as user`geostore_test`, so you will be asked for user password, that's set as `geostore_test` as stated above.
