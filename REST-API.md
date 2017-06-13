@@ -111,3 +111,26 @@ Operations mainly used by a JS frontend.
    * Users will not be modified. Security rules will not be added.  
    * IDs are not preserved. Creation dates are recreated.  
    * Returns the `ok` string if the procedure completed successfully.  
+
+## /session
+
+* `/session/user/{sessionId}` **GET**  
+   Gets the User object associated to the given sessionId (if it exists).
+* `/session/username/{sessionId}` **GET**  
+   Gets the username associated to the given sessionId (if it exists).
+* `/session/` **PUT**  
+   Creates a new session for the User
+* `/session/login` **POST**  
+   Creates a new session for the User  
+   Example response:  
+   ```{"access_token":"f39ad0f2-a780-444e-bddb-af0b738d9aff","expires":86400,"refresh_token":"4d03b727-b953-472f-b283-b60f6d4e572e","token_type":"bearer"}``` 
+* `/session/refresh/{sessionId}/{refreshToken}` **POST**  
+   Refresh the session token
+* `/session/{sessionId}`  **DELETE**  
+   Removes the given session.
+* `/session/` **DELETE**  
+   Removes all sessions. (Admin only)
+
+    
+
+
