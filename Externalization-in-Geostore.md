@@ -1,3 +1,5 @@
+If you just want instructions on how to deploy GeoStore, look here: https://github.com/geosolutions-it/geostore/wiki/How-to-Externalize-database-configuration
+
 ## Making the externalization work in Geostore
 
 GeoStore uses Spring as IoC framework.  
