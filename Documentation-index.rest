@@ -25,5 +25,5 @@ Authentication & Authorization
 Diagrams 
 --------
 
-* `Class diagram <Class-diagram>`_
+* `ER Diagram <Class-diagram>`_
 * `Maven modules <Maven-modules>`_
