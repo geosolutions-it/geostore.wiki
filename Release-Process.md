@@ -41,27 +41,27 @@ git add "**/pom.xml"
 git commit -m "Update to 1.7"
 git push origin master
 
-##
+# On .x branch 
 git checkout 1.6.x
 
-## remove all snapshots
-mvn versions:set -DnewVersion=1.6.0
-
-## Check to not use snapshots
-mvn versions:use-releases
-
-# add all poms modified. 
+## Set version 1.x.0
+mvn versions:set -DnewVersion=1.6.0 # set versions
+mvn versions:use-releases # check to not use SNAPSHOTs
 git add pom.xml
 git add "**/pom.xml"
-
 git commit -m "Version Release 1.6.0"
-# tag
-git tag v1.6.0
+git tag v1.6.0 # create tag
 
 # Deploy
 mvn deploy -Ppostgres,extjs
 
-# Push the 1.6.x branch
+# Restore snapshot versions on the branch
+mvn versions:set -DnewVersion=1.6-SNAPSHOT
+git add pom.xml
+git add "**/pom.xml"
+git commit -m "Restored snapshot versions"
+
+# Push everything on new .x branch
 git push --tags
 
 # TODO: publish github release
