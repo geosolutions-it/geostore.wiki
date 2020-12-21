@@ -13,11 +13,61 @@ On the new branch (`1.0.x`):
 * Create a tag `1.0_branch` on the new branch `1.0.x`
 * No snapshot dependencies:check and modify pom.xml to use all deps on their stable release
 * Set all the versions in all the `pom.xml` from `1.0-SNAPSHOT` to `1.0.0`
-* Tag the last commit with new version as `v1.0.0`
+* commit and tag the commit with new version as `v1.0.0`
+* Deploy 1.0 with all the profiles required (should be postgres,extjs, so `mvn deploy -Ppostgres,extjs`)
 * Change again all `1.0.0` versions in all pom.xml back to `1.0-SNAPSHOT`
 * Commit & push with tags (`git push --tags`)
 * Publish Realese on Github from the tag `v1.0.0`.
-* Deploy 1.0 with all the profiles required (should be postgres,extjs, so `mvn deploy -Ppostgres,extjs`)
+
+Here a sample script to improve for migration for 1.6 --> 1.7
+
+```bash
+
+# update and go to master
+git fetch origin 
+git checkout master
+git branch 1.6.x # create a branch for the old version.
+
+# update versions
+#
+
+# something like this should be prompted
+# What is the new development version for "Master GeoStore POM"? (it.geosolutions:geostore) 1.x-SNAPSHOT: : <-- where 1.x is the new version.
+mvn release:update-versions -DautoVersionSubmodules=true # and press enter
+
+# optional PR git checkout -b update_1.7 # <-- a branch for pull request
+git add pom.xml
+git add "**/pom.xml"
+git commit -m "Update to 1.7"
+git push origin master
+
+##
+git checkout 1.6.x
+
+## remove all snapshots
+mvn versions:set -DnewVersion=1.6.0
+
+## Check to not use snapshots
+mvn versions:use-releases
+
+# add all poms modified. 
+git add pom.xml
+git add "**/pom.xml"
+
+git commit -m "Version Release 1.6.0"
+# tag
+git tag v1.6.0
+
+# Deploy
+mvn deploy -Ppostgres,extjs
+
+# Push the 1.6.x branch
+git push --tags
+
+# TODO: publish github release
+ 
+```
+--> then release on github
 
 # Minor release
 
