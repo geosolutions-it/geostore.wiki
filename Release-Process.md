@@ -19,44 +19,47 @@ On the new branch (`1.0.x`):
 * Commit & push with tags (`git push --tags`)
 * Publish Realese on Github from the tag `v1.0.0`.
 
-Here a sample script to improve for migration for 1.6 --> 1.7
+Here a sample script to show the steps to execute, but you have to execute them one by one
 
 ```bash
+
+CURR="1.7"
+NEXT="1.8"
 
 # update and go to master
 git fetch origin 
 git checkout master
-git branch 1.6.x # create a branch for the old version.
+git branch ${CURR}.x # create a branch for the old version.
 
 # update versions
 #
 
 # something like this should be prompted
 # What is the new development version for "Master GeoStore POM"? (it.geosolutions:geostore) 1.x-SNAPSHOT: : <-- where 1.x is the new version.
-mvn release:update-versions -DautoVersionSubmodules=true # and press enter
+mvn release:update-versions -DautoVersionSubmodules=true -DdevelopmentVersion=${NEXT}.0-SNAPSHOT # and press enter
 
-# optional PR git checkout -b update_1.7 # <-- a branch for pull request
+# optional PR git checkout -b update_${NEXT} # <-- a branch for pull request
 git add pom.xml
 git add "**/pom.xml"
-git commit -m "Update to 1.7"
+git commit -m "Update to ${NEXT}"
 git push origin master
 
 # On .x branch 
-git checkout 1.6.x
+git checkout ${CURR}.x
 
 ## Set version 1.x.0
-mvn versions:set -DnewVersion=1.6.0 # set versions
+mvn versions:set -DnewVersion=${CURR}.0 # set versions
 mvn versions:use-releases # check to not use SNAPSHOTs
 git add pom.xml
 git add "**/pom.xml"
-git commit -m "Version Release 1.6.0"
-git tag v1.6.0 # create tag
+git commit -m "Version Release ${CURR}.0"
+git tag v${CURR}.0 # create tag
 
 # Deploy
 mvn deploy -Ppostgres,extjs
 
 # Restore snapshot versions on the branch
-mvn versions:set -DnewVersion=1.6-SNAPSHOT
+mvn versions:set -DnewVersion=${CURR}-SNAPSHOT
 git add pom.xml
 git add "**/pom.xml"
 git commit -m "Restored snapshot versions"
@@ -65,6 +68,7 @@ git commit -m "Restored snapshot versions"
 git push --tags
 
 # TODO: publish github release
+ 
  
 ```
 --> then release on github
