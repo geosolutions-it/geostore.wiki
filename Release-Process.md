@@ -19,7 +19,7 @@ On the new branch (`1.0.x`):
 * Commit & push with tags (`git push --tags`)
 * Publish Realese on Github from the tag `v1.0.0`.
 
-Here a sample script to show the steps to execute, but you have to execute them one by one
+Here a sample script to show the steps to execute, but you have to execute them one by one (change `CURR` and `NEXT` accordingly)
 
 ```bash
 
