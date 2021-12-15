@@ -50,7 +50,7 @@ git push origin master
 git checkout ${CURR}.x
 
 ## Set version 1.x.0
-mvn versions:set -DnewVersion=${CURR}.0 # set versions
+mvn versions:set -DnewVersion=${CURR}.0 -DgenerateBackupPoms=false # set versions
 --> MANUALLY EDIT geostore-version property  with new version !!!
 mvn versions:use-releases # check to not use SNAPSHOTs
 git add pom.xml
@@ -62,7 +62,7 @@ git tag v${CURR}.0 # create tag
 mvn deploy -Ppostgres,extjs
 
 # Restore snapshot versions on the branch
-mvn versions:set -DnewVersion=${CURR}-SNAPSHOT
+mvn versions:set -DnewVersion=${CURR}-SNAPSHOT -DgenerateBackupPoms=false 
 git add pom.xml
 git add "**/pom.xml"
 git commit -m "Restored snapshot versions"
@@ -78,6 +78,38 @@ git push --tags
 
 # Minor release
 
-TODO
+```bash
+BRANCH="1.7.x"
+BASE="1.7"
+NEXT="1.7.1"
 
+git checkout ${BRANCH} # checkout correct branch
+mvn versions:set -DnewVersion=${NEXT} -DgenerateBackupPoms=false # set versions
+
+# Commit and push
+git add pom.xml
+git add "**/pom.xml"
+git commit -m "Set version to ${NEXT}"
+git tag v${NEXT} # create tag
+
+git push --tags
+# DEPLOY
+mvn deploy -Ppostgres,extjs
+
+#
+# --->> TODO: publish github release < DO IT MANUALLY on GITHUB User interface <<----
+#
+# Restore snapshot versions on the branch
+
+mvn versions:set -DnewVersion=${BASE}-SNAPSHOT -DgenerateBackupPoms=false 
+git add pom.xml
+git add "**/pom.xml"
+git commit -m "Restored snapshot versions"
+git push --tags
+
+# Deploy Snapshot
+mvn deploy -Ppostgres,extjs
+
+
+```
 Inspired on https://github.com/geosolutions-it/geobatch/wiki/Release-Process
