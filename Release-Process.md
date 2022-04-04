@@ -36,7 +36,8 @@ git branch ${CURR}.x # create a branch for the old version.
 
 # something like this should be prompted
 # What is the new development version for "Master GeoStore POM"? (it.geosolutions:geostore) 1.x-SNAPSHOT: : <-- where 1.x is the new version.
-mvn release:update-versions -DautoVersionSubmodules=true -DdevelopmentVersion=${NEXT}.0-SNAPSHOT # and press enter
+mvn release:update-versions -DautoVersionSubmodules=true -DdevelopmentVersion=${NEXT}.0-SNAPSHOT # sets the internal verison
+mvn versions:set-property -Dproperty=geostore-version -DnewVersion=${NEXT}.0-SNAPSHOT # sets geostore-version property
 
 --> MANUALLY EDIT geostore-version property  with new version !!!
 
@@ -51,7 +52,8 @@ git checkout ${CURR}.x
 
 ## Set version 1.x.0
 mvn versions:set -DnewVersion=${CURR}.0 -DgenerateBackupPoms=false # set versions
---> MANUALLY EDIT geostore-version property  with new version !!!
+mvn versions:set-property -Dproperty=geostore-version -DnewVersion=${CURR}.0 # set geostore-version property
+
 mvn versions:use-releases # check to not use SNAPSHOTs
 git add pom.xml
 git add "**/pom.xml"
