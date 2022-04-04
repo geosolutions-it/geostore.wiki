@@ -59,7 +59,7 @@ git commit -m "Version Release ${CURR}.0"
 git tag v${CURR}.0 # create tag
 
 # Deploy
-mvn deploy -Ppostgres,extjs
+mvn clean install deploy -Ppostgres,extjs
 
 # Restore snapshot versions on the branch
 mvn versions:set -DnewVersion=${CURR}-SNAPSHOT -DgenerateBackupPoms=false 
