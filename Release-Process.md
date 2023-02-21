@@ -1,12 +1,16 @@
-# Cutting a Major Release
+# Cutting a Major Release branch
 
-Let's say we  are on `1.0-SNAPSHOT` on the master branch.
+Run the workflow [https://github.com/geosolutions-it/geostore/actions/workflows/cut-major-branch.yml](Cut Release branch) passing current version and new version as parameters. 
+
+## Details
+
+Let's say we  are on `1.0-SNAPSHOT` on the master branch. The workflow 
 
 * Create a branch named `1.0.x`
+* Update master branch to set the pom from `1.0-SNAPSHOT` to `1.1-SNAPSHOT`
 
-Then, on Master
 
-* Update version in the pom from `1.0-SNAPSHOT` to `1.1-SNAPSHOT`
+# Release
 
 On the new branch (`1.0.x`):
 
