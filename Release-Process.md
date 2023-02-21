@@ -10,7 +10,7 @@ Let's say we  are on `1.0-SNAPSHOT` on the master branch. The workflow
 * Update master branch to set the pom from `1.0-SNAPSHOT` to `1.1-SNAPSHOT`
 
 
-# Release
+# Major Release
 
 On the new branch (`1.0.x`):
 
