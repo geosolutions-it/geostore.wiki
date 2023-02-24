@@ -1,6 +1,7 @@
 # Cutting a Major Release branch
 
-Run the workflow [Cut Release branch](https://github.com/geosolutions-it/geostore/actions/workflows/cut-major-branch.yml) passing current version and new version as parameters. 
+- Run the workflow [Cut Release branch](https://github.com/geosolutions-it/geostore/actions/workflows/cut-major-branch.yml) passing current version and new version as parameters. 
+- Merge the PR that is generated, if not merged automatically
 
 ## Details
 
