@@ -1,32 +1,21 @@
-# Cutting a Major Release branch
+# Major Release
+
+## Cutting a Major Release branch
 
 - Run the workflow [Cut Release branch](https://github.com/geosolutions-it/geostore/actions/workflows/cut-major-branch.yml) passing current version and new version as parameters. 
 - Merge the PR that is generated, if not merged automatically
 
-## Details
+### Details
 
 Let's say we  are on `1.0-SNAPSHOT` on the master branch. The workflow 
 
 * Create a branch named `1.0.x`
 * Update master branch to set the pom from `1.0-SNAPSHOT` to `1.1-SNAPSHOT`
 
+Original script prototype
 
-# Major Release
+```sh
 
-On the new branch (`1.0.x`):
-
-* Create a tag `1.0_branch` on the new branch `1.0.x`
-* No snapshot dependencies:check and modify pom.xml to use all deps on their stable release
-* Set all the versions in all the `pom.xml` from `1.0-SNAPSHOT` to `1.0.0`
-* commit and tag the commit with new version as `v1.0.0`
-* Deploy 1.0 with all the profiles required (should be postgres,extjs, so `mvn deploy -Ppostgres,extjs`)
-* Change again all `1.0.0` versions in all pom.xml back to `1.0-SNAPSHOT`
-* Commit & push with tags (`git push --tags`)
-* Publish Realese on Github from the tag `v1.0.0`.
-
-Here a sample script to show the steps to execute, but you have to execute them one by one (change `CURR` and `NEXT` accordingly)
-
-```bash
 
 CURR="1.7"
 NEXT="1.8"
@@ -51,6 +40,29 @@ git add pom.xml
 git add "**/pom.xml"
 git commit -m "Update to ${NEXT}"
 git push origin master
+```
+
+## Doing release
+
+On the new branch (`1.0.x`):
+
+* Create a tag `1.0_branch` on the new branch `1.0.x`
+* No snapshot dependencies:check and modify pom.xml to use all deps on their stable release
+* Set all the versions in all the `pom.xml` from `1.0-SNAPSHOT` to `1.0.0`
+* commit and tag the commit with new version as `v1.0.0`
+* Deploy 1.0 with all the profiles required (should be postgres,extjs, so `mvn deploy -Ppostgres,extjs`)
+* Change again all `1.0.0` versions in all pom.xml back to `1.0-SNAPSHOT`
+* Commit & push with tags (`git push --tags`)
+* Publish Realese on Github from the tag `v1.0.0`.
+
+Here a sample script to show the steps to execute, but you have to execute them one by one (change `CURR` and `NEXT` accordingly)
+
+```bash
+
+CURR="1.7"
+NEXT="1.8"
+
+
 
 # On .x branch 
 git checkout ${CURR}.x
