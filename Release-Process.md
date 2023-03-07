@@ -1,11 +1,24 @@
-# Major Release
+# Cut-Release branch
 
-## Cut-Release branch
-
-- Run the workflow [Cut Release branch](https://github.com/geosolutions-it/geostore/actions/workflows/cut-major-branch.yml) passing current version and new version as parameters. 
+- Run the workflow [Cut Release branch](https://github.com/geosolutions-it/geostore/actions/workflows/cut-major-branch.yml) passing 
+ - current version 2.1.
+ - new version as parameters. 
 - Merge the PR that is generated, if not merged automatically
 
-### Details
+# Major/Minor Release
+- Run the workflow [Release](https://github.com/geosolutions-it/geostore/actions/workflows/release.yml) with the folling parameters: 
+ - select the branch to use (e.g. `2.1.x`)
+ - version to release (e.g. `2.1.0`)
+ - base version (e.g. `2.1`)
+
+This should be valid also for a minor version.
+
+# Original scripts and details
+
+Automation realized on the worklow above has been created on a draft set of manual steps that are reported below for double check.
+
+
+## Pre release
 
 Let's say we  are on `1.0-SNAPSHOT` on the master branch. The workflow 
 
