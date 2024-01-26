@@ -84,6 +84,11 @@ RESOURCES ADD
 ```
 curl -u user:user -XPOST -H 'Content-type: text/xml' -d '<Resource><description></description><metadata></metadata><name>name</name><category><name>MAP</name></category><store><data><![CDATA[ {BLOB} ]]></data></store></Resource>' http://localhost:8080/geostore/rest/resources
 ```
+RESOURCES ADD (unadvertised)
+--------------------
+```
+curl -u user:user -XPOST -H 'Content-type: text/xml' -d '<Resource><description></description><metadata></metadata><name>name</name><advertised>false</advertised><category><name>MAP</name></category><store><data><![CDATA[ {BLOB} ]]></data></store></Resource>' http://localhost:8080/geostore/rest/resources
+```
 
 RESOURCES ADD (ATTRIBUTES)
 --------------------
