@@ -5,6 +5,30 @@ The `git` command line should be something like
 ```
 git clone git@github.com:geosolutions-it/geostore.git geostore
 ```
+
+# Build 
+
+The build can be done running 
+
+```
+mvn clean install
+```
+
+
+## Profiles
+
+The following profiles are available:
+
+- **cli**: includes the CLI module in the build
+- **h2_disk**: includes the H2 JDBC configuration in the build
+- **postgres**: includes the default PostgreSQL JDBC **driver** and **configuration** in the build (by default the driver is not included)
+- **oracle**: includes the oracle JDBC **driver** and **configuration** in the build (by default the driver is not included)
+- **auditing**: includes the audit module in the in the final webapp.
+
+From version 2.3 the following profile will not be available anymore: 
+- `extjs`: now the module is always included
+- `all`: removed because it was misleading.
+
 # Quick GeoStore build and run with H2 in-memory DB#
 Geostore is released with a default configuration that use an in-memory DB for quick running, usefull for evaluation and tests.
 If your git working directory is called _geostore_, enter in the sub directory _src_ and type the command:
@@ -140,12 +164,6 @@ Enter the `src/` directory and launch:
      mvn install:install-file -Dfile={YOU_JDBC_DIR/ojdbc6.jar} -DgroupId=com.oracle -DartifactId=ojdbc6    
      -Dversion=11.2.0 -Dpackaging=jar
      ```
-
-You may want to use the profile `extjs` in order to have services offering output in EXT json format ( **this is necessary mainly when you use MapStore** ). For example:
-
-```
-mvn clean install -Dovrdir=postgres -Pextjs,postgres
-```
 
 The maven install command will create a .war file: 
    * `src/web/app/target/geostore.war` : the geostore service
