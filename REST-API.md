@@ -95,7 +95,7 @@ These calls simplify some client side operations, avoiding the use of XML filter
 
 Operations mainly used by a JS frontend.
 
-* `/extjs/search/{nameLike}` **GET**
+* `/extjs/search/resource/{nameLike}` **GET**
 * `/extjs/search/category/{categoryName}` **GET**
 * `/extjs/search/category/{categoryName}/{resourceNameLike}` **GET**
 * `/extjs/search/category/{categoryName}/{resourceNameLike}/{extraAttributes}` **GET**
