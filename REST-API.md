@@ -102,7 +102,7 @@ Operations mainly used by a JS frontend.
 * `/extjs/search/list` **GET**
 * `/extjs/search/users/{nameLike}` **GET**
 * `/extjs/search/groups/{nameLike}` **GET**
-* `/extjs/resource/{id}` **GET** retrieve a ShortResource (basic resource info + auth info)
+* `/extjs/resource/{id}[?includeAttributes=false][?includePermissions=false]` **GET** retrieve a ShortResource (basic resource info + auth info)
 
 ## /backup
 
