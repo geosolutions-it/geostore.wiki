@@ -53,13 +53,12 @@
 (Admin only, other users will get empty responses)
 
 * `/usergroups/`                    POST (Insert a UserGroup)
-* `/usergroups/[?all][?users][?nameLike]`GET (get all UserGroups with paging and filtering by name)
+* `/usergroups/[?all][?users][?nameLike]` GET (get all UserGroups with paging and filtering by name)
 * `/usergroups/group/{id}`          DELETE (delete an UserGroup)
 * `/usergroups/group/{id}`          GET (get an UserGroup)
 * `/usergroups/group/name/{name}`          GET (search an UserGroup using its name)
 * `/usergroups/group/{userid}/{groupid}` POST (assign a usergroup to a user)
 * `/usergroups/group/{userid}/{groupid}` DELETE (remove the usergroup association to a User)
-* `/usergroups/` GET (get all UserGroup with paging)
 * `/usergroups/update_security_rules/{groupId}/{canRead}/{canWrite}`  PUT (change the grants for a group on a set of resources)
 
 ## /misc
