@@ -53,6 +53,7 @@
 (Admin only, other users will get empty responses)
 
 * `/usergroups/`                    POST (Insert a UserGroup)
+* `/usergroups/[?all][?users][?nameLike]`GET (get all UserGroups with paging and filtering by name)
 * `/usergroups/group/{id}`          DELETE (delete an UserGroup)
 * `/usergroups/group/{id}`          GET (get an UserGroup)
 * `/usergroups/group/name/{name}`          GET (search an UserGroup using its name)
