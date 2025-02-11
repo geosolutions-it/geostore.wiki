@@ -11,12 +11,15 @@
 ## /resources
 
 * `/resources`                 POST GET
-* `/resources/resource/{id}[?full=true]`    PUT GET DELETE  
-  (query param `full` in GET method also returns attached storeddata)
 * `/resources/search`             POST GET
 * `/resources/search/{namelike}`     GET
 * `/resources/search/list`             POST GET
 * `/resources/count/{namelike}`        GET
+
+### /resource
+
+* `/resources/resource/{id}[?full=true]`    PUT GET DELETE  
+  * param `full` in GET method also returns attached storeddata
 * `/resources/resource/{id}/attributes`    GET
 * `/resources/resource/{id}/attributes/{name}`        GET
 * `/resources/resource/{id}/attributes/{name}`    **PUT** Replaces or creates an attribute 
@@ -30,6 +33,13 @@
 ```
 * `/resources/resource/{id}/attributes/{name}/{value}`    **PUT** Replaces or creates an attribute of `STRING` 
 * `/resources/resource/{id}/attributes/{name}/{value}/{type}` **PUT** Replaces or creates an attribute of a given type. Type = `STRING` | `NUMBER` | `DATE`
+
+### /tags
+
+* `/resources/tag` POST GET
+* `/resources/tag[?page&entries][?nameLike]` GET
+* `/resources/tag/{id}` PUT GET DELETE
+* `/resources/tag/{id}/resource/{resourceId}` POST DELETE Adds or removes tag association
 
 ## /categories
 
@@ -99,10 +109,10 @@ Operations mainly used by a JS frontend.
 * `/extjs/search/category/{categoryName}` **GET**
 * `/extjs/search/category/{categoryName}/{resourceNameLike}` **GET**
 * `/extjs/search/category/{categoryName}/{resourceNameLike}/{extraAttributes}` **GET**
-* `/extjs/search/list` **GET**
+* `/extjs/search/list[?includeAttributes=false][?includeData=false][?includeTags=false]` **GET**
 * `/extjs/search/users/{nameLike}` **GET**
 * `/extjs/search/groups/{nameLike}` **GET**
-* `/extjs/resource/{id}[?includeAttributes=false][?includePermissions=false]` **GET** retrieve a ShortResource (basic resource info + auth info)
+* `/extjs/resource/{id}[?includeAttributes=false][?includePermissions=false][?includeTags=false]` **GET** retrieve a ShortResource (basic resource info + auth info)
 
 ## /backup
 
