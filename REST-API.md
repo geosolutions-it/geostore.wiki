@@ -45,19 +45,22 @@
 
 * `/categories`                      POST GET
 * `/categories/category/{id}`        PUT GET DELETE
-* `/categories/count/{namelike}`     GET
+* `/categories/count/{nameLike}`     GET
 
 ## /users
 
-* `/users/`                        POST
-* `/users/user/{id}`               PUT
-* `/users/user/{id}`               DELETE
-* `/users/user/{id}`               GET
+* `/users`                        POST
+* `/users`                        GET (get all with paging)
 * `/users/search/{name}[?includeAttributes=false]`           GET
-* `/users/`                        GET (get all with paging)
 * `/users/count/{nameLike}`        GET
-* `/users/user/details`            GET (current user)
 * `/users/search/list/{nameLike}`  GET
+
+### /user
+* `/users/user/{id}`               PUT GET DELETE
+* `/users/user/details`            GET (current user)
+
+### /favorite
+* `/users/user/{id}/favorite/{resourceId}` POST DELETE Adds or removes favorite association
 
 ## /usergroups
 (Admin only, other users will get empty responses)
@@ -109,7 +112,7 @@ Operations mainly used by a JS frontend.
 * `/extjs/search/category/{categoryName}` **GET**
 * `/extjs/search/category/{categoryName}/{resourceNameLike}` **GET**
 * `/extjs/search/category/{categoryName}/{resourceNameLike}/{extraAttributes}` **GET**
-* `/extjs/search/list[?includeAttributes=false][?includeData=false][?includeTags=false]` **GET**
+* `/extjs/search/list[?includeAttributes=false][?includeData=false][?includeTags=false][?favoritesOnly=false]` **GET**
 * `/extjs/search/users/{nameLike}` **GET**
 * `/extjs/search/groups/{nameLike}` **GET**
 * `/extjs/resource/{id}[?includeAttributes=false][?includePermissions=false][?includeTags=false]` **GET** retrieve a ShortResource (basic resource info + auth info)
