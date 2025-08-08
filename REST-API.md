@@ -20,6 +20,9 @@
 
 * `/resources/resource/{id}[?full=true]`    PUT GET DELETE  
   * param `full` in GET method also returns attached storeddata
+
+#### /resource/{id}/attributes
+
 * `/resources/resource/{id}/attributes`    GET
 * `/resources/resource/{id}/attributes/{name}`        GET
 * `/resources/resource/{id}/attributes/{name}`    **PUT** Replaces or creates an attribute 
@@ -33,6 +36,10 @@
 ```
 * `/resources/resource/{id}/attributes/{name}/{value}`    **PUT** Replaces or creates an attribute of `STRING` 
 * `/resources/resource/{id}/attributes/{name}/{value}/{type}` **PUT** Replaces or creates an attribute of a given type. Type = `STRING` | `NUMBER` | `DATE`
+
+#### /resource/{id}/permissions
+
+* `/resources/resource/{id}/permissions`    POST GET
 
 ### /tags
 
