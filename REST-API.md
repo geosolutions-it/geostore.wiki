@@ -81,7 +81,7 @@
 * `/usergroups/group/{userid}/{groupid}` DELETE (remove the usergroup association to a User)
 * `/usergroups/update_security_rules/{groupId}/{canRead}/{canWrite}`  PUT (change the grants for a group on a set of resources)
 
-### /ipranges
+## /ipranges
 
 * `/ipranges` POST
   * Admin only
