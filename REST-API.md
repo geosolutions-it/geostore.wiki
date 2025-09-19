@@ -81,6 +81,15 @@
 * `/usergroups/group/{userid}/{groupid}` DELETE (remove the usergroup association to a User)
 * `/usergroups/update_security_rules/{groupId}/{canRead}/{canWrite}`  PUT (change the grants for a group on a set of resources)
 
+### /ipranges
+
+* `/ipranges` POST
+  * Admin only
+* `/ipranges` GET
+* `/ipranges/{id}` GET
+* `/ipranges/{id}` PUT DELETE
+  * Admin only
+
 ## /misc
 
 These calls simplify some client side operations, avoiding the use of XML filters to be POSTed and receiving all the needed params in the URL path.
