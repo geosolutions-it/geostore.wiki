@@ -14,14 +14,17 @@ Since all users can be members of many groups, and different groups can have dif
 
 ### Resource access based on user IP address
 
-The read and write permissions on a specific Resource can be further restricted based on the IP address of the user making the request.  
-This means that even if a Resource grants a User read and write capabilities, these can be limited by the presence of an `IpRange` constraint which, if not satisfied, may prevent the User from accessing the Resource.  
-The restriction applies to both User and UserGroup permissions. Therefore, a User who has access to a Resource due to membership in a UserGroup is still subject to IP-based access limitations.
+Access to a specific Resource can also be expressed in terms of IP addresses, adding another kind of grant type on top of the user/group association. The restriction to access will be enforced based on the IP address of the user making the request.  
+
+This means that a Resource's visibility can be limited by the presence of one or more `IpRange` constraints which, if none are satisfied, prevent the User from accessing the Resource.  
+
+This kind of restriction does not apply if access is already granted by user ownership or group membership. Therefore, a User who has access to a Resource due to membership in a UserGroup will not be subject to IP-based access limitations.
+
 
 ### Example 
 
-Follow an example: 
-* Geostore is managing 4 users: the **admin**, the **userOwner** and other 2 users **user1** and **user2** . Note that there is also another special user represented by the **guestUser**
+Follows an example: 
+* Geostore is managing 4 users: the **admin**, the **userOwner** and other 3 users **user1**, **user2**, and **user3** . Note that there is also another special user represented by the **guestUser**
 * Geostore holds 2 Usergroup: **groupA** and **groupB** with no users associated
 
 1. **userOwner** creates *resource1*
@@ -31,6 +34,7 @@ Follow an example:
 | **userOwner** | W + R                    |
 | **user1**     | No grants                |
 | **user2**     | No grants                |
+| **user3**     | No grants                |
 | **Admin**     | W + R                    |
 | **guestUser** | No grants                |
 
@@ -47,18 +51,20 @@ Follow an example:
 | **userOwner** | W + R                    |
 | **user1**     | W                        |
 | **user2**     | W + R                    |
+| **user3**     | No grants                |
 | **Admin**     | W + R                    |
 | **guestUser** | No grants                |
 
-1. **userOwner** sets an IP range constraint on **groupB** for **resource1**
+1. **userOwner** sets an IP range constraint on **resource1**, with **W+R** grants
 
-2. **user2** has an IP address that is not included in the IP range
+2. **user3** has an IP address that is included in the IP range
 
 | User         | Permissions on resource1 |
 |--------------|--------------------------|
 | **userOwner** | W + R                    |
 | **user1**     | W                        |
-| **user2**     | No grants                |
+| **user2**     | W + R                    |
+| **user3**     | W + R                    |
 | **Admin**     | W + R                    |
 | **guestUser** | No grants                |
 
